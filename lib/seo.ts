@@ -1,13 +1,19 @@
 /**
  * Central SEO + brand configuration.
  *
- * Set NEXT_PUBLIC_SITE_URL in your hosting env (Vercel) to your production
- * domain (e.g. https://dynamic.io). All metadata, canonical tags, sitemap,
- * robots.txt, and JSON-LD use this value.
+ * Primary domain  : https://www.dynamicio.net
+ * Vercel alias    : https://dynamicio.vercel.app
+ *
+ * All canonical tags, sitemap, robots.txt, OG tags, and JSON-LD point to the
+ * PRIMARY domain. The Vercel alias should 301-redirect → primary in your
+ * Vercel project settings (Domains → add www.dynamicio.net as the production
+ * domain so Vercel serves it and auto-redirects the .vercel.app alias).
+ *
+ * Override with the NEXT_PUBLIC_SITE_URL env variable in Vercel if needed.
  */
 
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://dynamic-io.vercel.app'
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://www.dynamicio.net'
 
 export const siteUrl = rawSiteUrl.replace(/\/$/, '')
 

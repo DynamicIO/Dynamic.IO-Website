@@ -4,11 +4,33 @@ Everything in this site has been built around SEO best practices for 2026. This 
 
 ---
 
+## 0. Domain setup (do this first)
+
+| | |
+|---|---|
+| **Primary domain** | `https://www.dynamicio.net` |
+| **Vercel alias** | `https://dynamicio.vercel.app` |
+
+The primary domain is already baked into `lib/seo.ts` as the default — all canonical tags, sitemap URLs, OG tags, and JSON-LD point to `www.dynamicio.net` automatically.
+
+**Steps to wire the domain in Vercel:**
+1. Go to your Vercel project → **Settings → Domains**
+2. Add `www.dynamicio.net` as the **Production domain**
+3. Add `dynamicio.net` (apex) and set it to redirect → `www.dynamicio.net` (301)
+4. Vercel will auto-generate SSL and redirect `dynamicio.vercel.app` → `www.dynamicio.net`
+5. In your domain registrar (GoDaddy, Namecheap, etc.), point:
+   - `www` CNAME → `cname.vercel-dns.com`
+   - apex A record → `76.76.21.21` (Vercel's IP)
+
+Once done, every page loads at `www.dynamicio.net/…` and all SEO signals consolidate on that single canonical domain.
+
+---
+
 ## 1. Environment variables (set these on Vercel)
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | **Yes** | Production domain, e.g. `https://dynamic.io`. Used for canonical tags, sitemap, robots.txt, OG tags, and JSON-LD. **No trailing slash.** |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Overrides the baked-in primary domain. Defaults to `https://www.dynamicio.net` — only set this if you move to a different domain. **No trailing slash.** |
 | `NEXT_PUBLIC_GA_ID` | Yes (for analytics) | Google Analytics 4 Measurement ID, e.g. `G-XXXXXXXXXX`. Without it, GA does not load. |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | Optional | Google Search Console meta tag value (only the token, not the full meta tag). The existing `/public/googlec5187ef1022096ab.html` file already verifies the domain via the file method — this var is only needed if you want a second verification method. |
 

@@ -1,15 +1,16 @@
 /**
- * Location landing pages — one per city / market we actively target for SEO.
+ * Location landing pages — one per city / region we actively target for SEO.
  *
- * Why this matters: Google ranks individual *pages*, not whole sites. To rank
- * for "web development company NYC" or "web design Brooklyn", we need a
- * dedicated page that targets that exact query — not just a mention in the
- * footer. Each entry below becomes a fully indexable page at
- *   /locations/{slug}
- * with its own H1, meta, FAQs, schema, internal links, and structured data.
+ * Service model:
+ *   in-person  → Miami (HQ) and New York City
+ *   remote     → Rest of USA, Europe, Middle East
+ *
+ * Each entry becomes a fully indexable page at /locations/{slug} with its own
+ * H1, meta, FAQs, schema, and internal links. Add new entries here and the
+ * page, sitemap, navbar, footer, and llms.txt all update automatically.
  */
 
-export type LocationTier = 'primary' | 'secondary'
+export type LocationTier = 'in-person' | 'remote'
 
 export interface LocationFAQ {
   question: string
@@ -17,51 +18,33 @@ export interface LocationFAQ {
 }
 
 export interface Location {
-  /** URL slug (kebab-case, keyword-rich) */
   slug: string
-  /** City + state for display ("Miami, FL") */
   displayName: string
-  /** Short label for nav / cards */
   shortName: string
-  /** Region (state abbreviation) */
   region: string
   regionName: string
   country: string
-  /** Approx. coordinates for any geo-aware features */
   latitude: number
   longitude: number
-  /**
-   * primary = we have an office here and meet in person
-   * secondary = we serve clients here remotely (still targeted for SEO)
-   */
+  /** in-person = we meet clients here | remote = served fully remotely */
   tier: LocationTier
-  /** Meta title (≤60 chars ideal) */
   metaTitle: string
-  /** Meta description (≤160 chars ideal) */
   metaDescription: string
-  /** H1 */
   heading: string
-  /** Answer-first paragraph (lead, ~3 sentences) */
   answerFirst: string
-  /** Short tagline / subhead */
   subhead: string
-  /** Local neighborhoods / sub-markets for E-E-A-T + internal density */
   neighborhoods: string[]
-  /** Local industries we work with (E-E-A-T + commercial intent) */
   industries: string[]
-  /** Why work with us here */
   whyHere: string[]
-  /** Stats specific to this market (testimonial-style numbers) */
   stats: { label: string; value: string }[]
-  /** Location-specific FAQs (also become FAQPage JSON-LD) */
   faqs: LocationFAQ[]
-  /** Hero image in /public */
   image: string
-  /** Alt text for hero image */
   imageAlt: string
 }
 
 export const locations: Location[] = [
+  /* ── IN-PERSON MARKETS ──────────────────────────────────────────────────── */
+
   {
     slug: 'miami',
     displayName: 'Miami, FL',
@@ -71,14 +54,14 @@ export const locations: Location[] = [
     country: 'United States',
     latitude: 25.7617,
     longitude: -80.1918,
-    tier: 'primary',
+    tier: 'in-person',
     metaTitle: 'Web Development & App Agency in Miami, FL | Dynamic.IO',
     metaDescription:
-      'Dynamic.IO is a web development and mobile app agency headquartered in Miami, FL. Serving Brickell, Wynwood, Coral Gables, Doral, Miami Beach, and all of Miami-Dade.',
+      'Dynamic.IO is headquartered in Miami, FL. We meet clients in person across Brickell, Wynwood, Coral Gables, Doral, Miami Beach, and all of Miami-Dade.',
     heading: 'Web Development & Mobile App Agency in Miami, FL',
-    subhead: 'Our home base — in-person discovery, design, and engineering.',
+    subhead: 'Our headquarters — in-person meetings across South Florida.',
     answerFirst:
-      'Dynamic.IO is a web development and mobile app agency headquartered in Miami, FL. We design and build custom websites, iOS and Android apps, e-commerce stores, and 3D web experiences for businesses across Miami-Dade — including Brickell, Wynwood, Coral Gables, Doral, Miami Beach, Aventura, and Coconut Grove — plus the wider South Florida market in Broward and Palm Beach counties.',
+      'Dynamic.IO is a web development and mobile app agency headquartered in Miami, FL. We meet clients in person across Miami-Dade — including Brickell, Wynwood, Coral Gables, Doral, Miami Beach, Aventura, and Coconut Grove — and across the wider South Florida market in Broward and Palm Beach counties. Every project ships with SEO, Core Web Vitals, and local-market strategy built in from day one.',
     neighborhoods: [
       'Brickell',
       'Wynwood',
@@ -94,6 +77,9 @@ export const locations: Location[] = [
       'Downtown Miami',
       'Design District',
       'Edgewater',
+      'Fort Lauderdale',
+      'Boca Raton',
+      'West Palm Beach',
     ],
     industries: [
       'Hospitality & restaurants',
@@ -106,10 +92,10 @@ export const locations: Location[] = [
       'Latin American expansion',
     ],
     whyHere: [
-      'Local team — we can meet in person across Miami-Dade and Broward.',
-      'Bilingual English / Spanish — built for the South Florida and LATAM market.',
-      'Deep experience with hospitality, real estate, and fintech businesses.',
-      'Same-day in-person discovery calls available.',
+      'Headquartered in Miami — same-day in-person discovery calls available.',
+      'Bilingual English / Spanish for the South Florida and LATAM market.',
+      'Deep portfolio in hospitality, real estate, and fintech.',
+      'In-person design reviews, workshops, and launch events.',
     ],
     stats: [
       { label: 'Miami clients served', value: '40+' },
@@ -120,33 +106,33 @@ export const locations: Location[] = [
       {
         question: 'Where is Dynamic.IO located in Miami?',
         answer:
-          'Dynamic.IO is headquartered in Miami, FL, serving Brickell, Wynwood, Coral Gables, Doral, Miami Beach, Aventura, and the wider Miami-Dade and Broward areas. Contact us to schedule an in-person discovery call.',
+          'Dynamic.IO is headquartered in Miami, FL. We meet clients in person anywhere across Miami-Dade and Broward — Brickell, Wynwood, Coral Gables, Doral, Miami Beach, Aventura, Fort Lauderdale, and beyond.',
       },
       {
         question: 'Do you offer in-person meetings in Miami?',
         answer:
-          'Yes. We hold in-person discovery, design review, and stakeholder workshops anywhere in Miami-Dade or Broward — including Brickell, Wynwood, Coral Gables, Doral, Aventura, Miami Beach, and Fort Lauderdale.',
+          'Yes. Miami is our home base. We hold in-person discovery calls, design reviews, and stakeholder workshops anywhere across South Florida.',
       },
       {
         question: 'How much does a website cost in Miami?',
         answer:
-          'Most Miami small-business marketing sites range from $5,000–$25,000. E-commerce stores start around $10,000. Custom web apps and SaaS platforms start at $25,000 and scale with feature complexity.',
-      },
-      {
-        question: 'Do you build apps for the App Store and Google Play in Miami?',
-        answer:
-          'Yes. We build native iOS, native Android, and cross-platform React Native apps for Miami startups and established South Florida brands, and handle App Store + Google Play submission end-to-end.',
+          'Marketing sites typically range $5,000–$25,000. E-commerce stores start around $10,000. Custom web apps and SaaS platforms start at $25,000.',
       },
       {
         question: 'Do you work in Spanish?',
         answer:
-          'Yes — fluently. Bilingual English / Spanish communication is a core part of how we serve the Miami and Latin American market.',
+          'Yes — fluently. Bilingual English / Spanish is a core part of how we serve the Miami and Latin American market.',
+      },
+      {
+        question: 'Do you build apps for the App Store and Google Play?',
+        answer:
+          'Yes. We build native iOS, Android, and cross-platform React Native apps and handle App Store + Google Play submission end-to-end.',
       },
     ],
-    image: '/Sam in USA.png',
-    imageAlt:
-      'Miami, FL skyline — Dynamic.IO web development and mobile app agency',
+    image: '/Miami.jpg',
+    imageAlt: 'Miami, FL — Dynamic.IO web development and mobile app agency headquarters',
   },
+
   {
     slug: 'new-york-city',
     displayName: 'New York City, NY',
@@ -156,14 +142,14 @@ export const locations: Location[] = [
     country: 'United States',
     latitude: 40.7128,
     longitude: -74.006,
-    tier: 'secondary',
-    metaTitle: 'Web Development & App Agency in NYC | Dynamic.IO',
+    tier: 'in-person',
+    metaTitle: 'Web Development & App Agency in NYC | In-Person | Dynamic.IO',
     metaDescription:
-      'Dynamic.IO builds custom websites and mobile apps for businesses in New York City — Manhattan, Brooklyn, Queens, and the Bronx. Remote-first with on-site visits.',
+      'Dynamic.IO meets NYC clients in person — Manhattan, Brooklyn, Queens, and the Bronx. Custom websites, iOS & Android apps, and SEO for New York businesses.',
     heading: 'Web Development & Mobile App Agency in NYC',
-    subhead: 'Remote-first delivery for New York City startups and brands.',
+    subhead: 'In-person client meetings across Manhattan, Brooklyn & Queens.',
     answerFirst:
-      'Dynamic.IO is a web development and mobile app agency that serves New York City — Manhattan, Brooklyn, Queens, the Bronx, and Staten Island — remotely from our Miami, FL headquarters. We build custom Next.js websites, React Native iOS and Android apps, 3D web experiences, and SaaS platforms for NYC startups, established brands, and Fortune 500 teams, with on-site visits scheduled when projects need them.',
+      'Dynamic.IO serves New York City clients in person — meeting across Manhattan, Brooklyn, Queens, the Bronx, and Staten Island for discovery sessions, design workshops, and launch events. We build custom Next.js websites, React Native iOS and Android apps, 3D web experiences, and SaaS platforms for NYC startups, established brands, and enterprise teams.',
     neighborhoods: [
       'Manhattan',
       'Brooklyn',
@@ -179,6 +165,9 @@ export const locations: Location[] = [
       'DUMBO',
       'Greenpoint',
       'Astoria',
+      'Long Island',
+      'Jersey City',
+      'Hoboken',
     ],
     industries: [
       'Fintech & finance',
@@ -191,254 +180,294 @@ export const locations: Location[] = [
       'Healthcare & wellness',
     ],
     whyHere: [
-      'Remote-first delivery with no time-zone friction.',
-      'On-site visits in Manhattan or Brooklyn for major milestones.',
-      'Senior US-based engineers — no offshore subcontracting.',
+      'We meet NYC clients in person — discovery, workshops, and major milestones.',
+      'Same Eastern Time Zone as Miami HQ — zero scheduling friction.',
+      'Senior US-based engineers; no offshore subcontracting.',
       'Experience with NYC fintech, media, and SaaS scale requirements.',
     ],
     stats: [
       { label: 'NYC projects shipped', value: '20+' },
       { label: 'Avg. response time', value: '< 4 hours' },
-      { label: 'Time zone gap', value: '0 hours' },
+      { label: 'Time zone', value: 'Eastern' },
     ],
     faqs: [
       {
-        question: 'Does Dynamic.IO have an office in New York City?',
+        question: 'Do you meet NYC clients in person?',
         answer:
-          'No, our headquarters is in Miami, FL. We serve NYC clients remotely and schedule on-site visits to Manhattan, Brooklyn, Queens, or the Bronx for major project milestones.',
+          'Yes. New York City is an in-person market for Dynamic.IO. We travel to Manhattan, Brooklyn, Queens, and the Bronx for discovery sessions, design reviews, and launch events.',
       },
       {
-        question: 'Do you work with NYC startups and Fortune 500 brands?',
+        question: 'Do you work with NYC startups and enterprise brands?',
         answer:
-          'Yes. We work with NYC seed-stage startups, growth-stage companies, and enterprise teams. Our senior engineers are comfortable both in fast-moving startup environments and inside larger product organizations.',
+          'Yes. We work with NYC seed-stage startups, growth-stage companies, and enterprise teams across fintech, media, SaaS, and fashion.',
       },
       {
         question: 'How much does it cost to build a website in NYC?',
         answer:
-          'Marketing sites in NYC typically range from $8,000–$40,000 (slightly higher than national averages due to design and content expectations). Custom web applications and SaaS platforms start at $30,000 and scale with feature complexity. We provide fixed-price proposals after a free discovery call.',
+          'Marketing sites range $8,000–$40,000. Custom web apps and SaaS platforms start at $30,000. We provide fixed-price proposals after a free discovery call.',
       },
       {
-        question: 'How much does it cost to build a mobile app in NYC?',
+        question: 'How much does a mobile app cost in NYC?',
         answer:
-          'An MVP iOS / Android app for an NYC startup typically lands between $30,000 and $80,000. Full-featured apps with payments, social, and backend services run $80,000–$200,000+. We always quote fixed prices up front.',
-      },
-      {
-        question: 'Can you meet in person in NYC?',
-        answer:
-          'Yes. For projects that warrant it, we fly to NYC for kickoff workshops, design reviews, and launch events. Travel is included in our project fees.',
+          'An MVP iOS / Android app typically lands between $30,000 and $80,000. Full-featured apps run $80,000–$200,000+. We always quote fixed prices upfront.',
       },
       {
         question: 'Are you in the same time zone as NYC?',
         answer:
-          'Yes. Miami and NYC are both in the Eastern Time Zone, so working hours, standups, and Slack conversations happen with zero time-zone friction.',
+          'Yes. Miami and NYC are both Eastern Time — standups, Slack, and same-day calls work with zero friction.',
       },
     ],
-    image: '/Focal Stands.png',
-    imageAlt:
-      'New York City skyline — Dynamic.IO web development and mobile app agency serving NYC',
+    image: '/NYC.jpg',
+    imageAlt: 'New York City — Dynamic.IO web development and mobile app agency, in-person NYC',
   },
+
+  /* ── REMOTE MARKETS ─────────────────────────────────────────────────────── */
+
   {
-    slug: 'manhattan',
-    displayName: 'Manhattan, NY',
-    shortName: 'Manhattan',
-    region: 'NY',
-    regionName: 'New York',
+    slug: 'usa',
+    displayName: 'United States (Remote)',
+    shortName: 'USA',
+    region: 'US',
+    regionName: 'United States',
     country: 'United States',
-    latitude: 40.7831,
-    longitude: -73.9712,
-    tier: 'secondary',
-    metaTitle: 'Web Design & App Development in Manhattan, NYC | Dynamic.IO',
+    latitude: 39.8283,
+    longitude: -98.5795,
+    tier: 'remote',
+    metaTitle: 'Web Development & App Agency — USA Remote | Dynamic.IO',
     metaDescription:
-      'Custom web development and mobile app design for Manhattan businesses — SoHo, Tribeca, Midtown, Financial District. Fixed-price quotes in 48 hours.',
-    heading: 'Web Design & App Development for Manhattan Businesses',
-    subhead: 'For SoHo, Tribeca, Midtown, and Financial District teams.',
+      'Dynamic.IO works with US businesses nationwide, fully remote. Custom websites, iOS & Android apps, and SEO for companies across all 50 states.',
+    heading: 'Web Development & App Development — Serving the US Remotely',
+    subhead: 'Coast-to-coast, 100% remote for clients outside Miami and NYC.',
     answerFirst:
-      'Dynamic.IO designs and builds high-performance websites and iOS / Android apps for Manhattan businesses — from SoHo and Tribeca creative agencies to Midtown enterprise teams and Financial District fintechs. We serve Manhattan remotely from our Miami, FL headquarters with on-site visits scheduled for kickoff workshops and major milestones.',
+      'Outside of Miami and New York City, Dynamic.IO serves US clients fully remotely — from Seattle and San Francisco to Chicago, Austin, Atlanta, and everywhere in between. We operate in the Eastern Time Zone, so async Slack, Zoom standups, and same-day replies work smoothly for teams across all US time zones. Every deliverable — code, design, SEO — is the same senior-level quality we bring in person.',
     neighborhoods: [
-      'SoHo',
-      'Tribeca',
-      'Midtown Manhattan',
-      'Financial District',
-      'Chelsea',
-      'Greenwich Village',
-      'Upper East Side',
-      'Upper West Side',
-      'Harlem',
-      'Lower East Side',
+      'Los Angeles',
+      'San Francisco',
+      'Chicago',
+      'Houston',
+      'Dallas',
+      'Austin',
+      'Seattle',
+      'Boston',
+      'Atlanta',
+      'Washington DC',
+      'Denver',
+      'Phoenix',
+      'Las Vegas',
+      'San Diego',
+      'Nashville',
     ],
     industries: [
-      'Fintech & banking',
-      'Media & publishing',
-      'Advertising & creative',
-      'Fashion & luxury',
+      'SaaS & B2B software',
+      'E-commerce & D2C',
+      'Healthcare & wellness',
+      'Fintech & insurance',
       'Real estate & PropTech',
-      'SaaS & enterprise B2B',
-      'Healthcare & biotech',
+      'Education & EdTech',
+      'Media & entertainment',
+      'Logistics & supply chain',
     ],
     whyHere: [
-      'Senior engineers comfortable with Manhattan enterprise security and compliance requirements.',
-      'Design-driven approach matched to the Manhattan creative bar.',
-      'Same Eastern Time Zone — zero meeting friction.',
-      'Fixed-price quotes within 48 hours of discovery.',
+      'US-based senior engineers — same legal jurisdiction, same business hours.',
+      'Eastern Time Zone operations overlap well with all US time zones.',
+      'Fixed-price proposals; no ambiguity about scope or cost.',
+      'No offshore subcontracting — your code stays in-house.',
     ],
     stats: [
-      { label: 'Manhattan clients', value: '12+' },
-      { label: 'Avg. Lighthouse score', value: '95+' },
+      { label: 'US states served', value: '20+' },
       { label: 'Avg. response time', value: '< 4 hours' },
+      { label: 'Remote since', value: '2019' },
     ],
     faqs: [
       {
-        question: 'Do you build websites for Manhattan businesses?',
+        question: 'Do you serve US clients outside of Miami and NYC?',
         answer:
-          'Yes. We build custom Next.js websites, e-commerce stores, and SaaS platforms for Manhattan businesses across SoHo, Tribeca, Midtown, the Financial District, and beyond. Every site ships with SEO and Core Web Vitals built in from day one.',
+          'Yes — fully remotely. We work with clients across the US from coast to coast. Discovery, design reviews, and standups all happen over Zoom and Slack.',
       },
       {
-        question: 'How do you handle the security requirements of Manhattan fintech and enterprise clients?',
+        question: 'What time zone do you work in?',
         answer:
-          'We harden every project against the OWASP Top 10, implement SSO, MFA, role-based access, and audit logging, and prepare clients for SOC 2 and HIPAA readiness when required. Penetration testing is coordinated with third parties.',
+          'Eastern Time (ET). We overlap well with all US time zones — Pacific clients typically work with us mornings ET, and Central / Mountain clients have full-day availability.',
       },
       {
-        question: 'Do you meet clients in Manhattan in person?',
+        question: 'Do you travel to clients outside Miami and NYC?',
         answer:
-          'Yes. We travel to Manhattan for kickoff workshops, design reviews, and launch events. Travel is included in our project fees.',
+          'For larger engagements ($50,000+), we are happy to travel for a kickoff workshop or major milestone. Travel costs are agreed upfront.',
+      },
+      {
+        question: 'Is your team based in the US?',
+        answer:
+          'Yes. All of our senior engineers, designers, and strategists are US-based. We do not use offshore subcontractors.',
       },
     ],
-    image: '/FIU reu website.png',
-    imageAlt:
-      'Manhattan skyline — Dynamic.IO web design and mobile app development for NYC',
+    image: '/USA.jpg',
+    imageAlt: 'Dynamic.IO — web development and app development agency serving the USA remotely',
   },
+
   {
-    slug: 'brooklyn',
-    displayName: 'Brooklyn, NY',
-    shortName: 'Brooklyn',
-    region: 'NY',
-    regionName: 'New York',
-    country: 'United States',
-    latitude: 40.6782,
-    longitude: -73.9442,
-    tier: 'secondary',
-    metaTitle: 'Web Design & App Development in Brooklyn, NY | Dynamic.IO',
+    slug: 'europe',
+    displayName: 'Europe (Remote)',
+    shortName: 'Europe',
+    region: 'EU',
+    regionName: 'Europe',
+    country: 'International',
+    latitude: 50.1109,
+    longitude: 8.6821,
+    tier: 'remote',
+    metaTitle: 'Web Development & App Agency for European Businesses | Dynamic.IO',
     metaDescription:
-      'Web development and mobile app design for Brooklyn businesses — Williamsburg, DUMBO, Greenpoint, and beyond. Modern Next.js + React Native builds.',
-    heading: 'Web Design & App Development for Brooklyn Businesses',
-    subhead: 'For Williamsburg, DUMBO, Greenpoint, and Brooklyn-wide brands.',
+      'Dynamic.IO builds websites and mobile apps for European businesses — UK, Germany, France, Netherlands, and beyond. GDPR-compliant, remote-first, English-speaking.',
+    heading: 'Web Development & App Development for European Businesses',
+    subhead: 'GDPR-compliant, English-speaking, remote-first for EU clients.',
     answerFirst:
-      'Dynamic.IO designs and builds modern websites and iOS / Android apps for Brooklyn businesses — independent brands in Williamsburg, creative studios in DUMBO, restaurants and retailers across Park Slope, Greenpoint, and beyond. We work remotely from our Miami, FL headquarters with on-site Brooklyn visits when needed.',
+      'Dynamic.IO works with European businesses fully remotely — building custom websites, iOS and Android apps, and SaaS platforms for clients across the UK, Germany, France, the Netherlands, Spain, Italy, and the wider EU. Every project is GDPR-compliant by default: privacy-first architecture, data processing agreements, and cookie consent flows are standard parts of our delivery for EU clients.',
     neighborhoods: [
-      'Williamsburg',
-      'DUMBO',
-      'Greenpoint',
-      'Park Slope',
-      'Bushwick',
-      'Bed-Stuy',
-      'Cobble Hill',
-      'Boerum Hill',
-      'Crown Heights',
-      'Sunset Park',
+      'London',
+      'Berlin',
+      'Amsterdam',
+      'Paris',
+      'Madrid',
+      'Barcelona',
+      'Rome',
+      'Milan',
+      'Stockholm',
+      'Copenhagen',
+      'Zurich',
+      'Vienna',
+      'Dublin',
+      'Warsaw',
+      'Lisbon',
     ],
     industries: [
-      'Independent retail & D2C',
-      'Restaurants & hospitality',
-      'Creative studios & agencies',
-      'Tech startups',
-      'Fashion & lifestyle',
-      'Music & entertainment',
+      'SaaS & enterprise B2B',
+      'Fintech & banking',
+      'E-commerce & retail',
+      'Media & publishing',
+      'Healthcare & MedTech',
+      'Real estate & PropTech',
+      'Luxury & fashion',
+      'Tourism & hospitality',
     ],
     whyHere: [
-      'Modern, design-first build quality that matches the Brooklyn creative bar.',
-      'Comfortable working with founder-led, small-team companies.',
-      'Same Eastern Time Zone — easy Slack and Zoom cadence.',
-      'Transparent fixed-price proposals.',
+      'GDPR-compliant architecture built in from day one — not bolted on.',
+      'English-language delivery; we also work with Spanish-speaking EU clients.',
+      'Experienced with EU payment gateways (Stripe, Mollie, Klarna).',
+      'Async-friendly workflow designed for the ET / CET time gap.',
     ],
     stats: [
-      { label: 'Brooklyn clients', value: '8+' },
-      { label: 'Avg. project time', value: '6 weeks' },
-      { label: 'Avg. Lighthouse', value: '95+' },
+      { label: 'EU projects shipped', value: '10+' },
+      { label: 'GDPR compliance', value: 'Standard' },
+      { label: 'Languages', value: 'EN / ES' },
     ],
     faqs: [
       {
-        question: 'Do you work with small Brooklyn businesses?',
+        question: 'Do you work with businesses in Europe?',
         answer:
-          'Yes. A large share of our Brooklyn portfolio is small-to-mid-sized brands — independent retailers, restaurants, creative studios, and founder-led startups across Williamsburg, DUMBO, Park Slope, and Greenpoint.',
+          'Yes — fully remotely. We work with clients across the UK, Germany, France, the Netherlands, Spain, and the wider EU. Communication is in English (and Spanish for LATAM-EU brands).',
       },
       {
-        question: 'How long does it take to build a Brooklyn small-business website?',
+        question: 'Are your projects GDPR compliant?',
         answer:
-          'A 5–10 page marketing site for a Brooklyn small business typically takes 4–6 weeks from discovery to launch. E-commerce stores take 6–10 weeks depending on integrations.',
+          'Yes. GDPR compliance is a standard part of our EU deliveries: privacy-first data architecture, cookie consent (GDPR-grade banners), data processing agreements, right-to-erasure flows, and minimal data collection by default.',
       },
       {
-        question: 'Do you travel to Brooklyn?',
+        question: 'How do you handle the time zone difference with Europe?',
         answer:
-          'Yes. For projects that warrant in-person time, we fly to Brooklyn for kickoff and major milestones. Travel is included in our project fees.',
+          'We work Eastern Time (UTC-5/4). For Central European clients (UTC+1/2) we overlap 9 AM–1 PM ET / 3–7 PM CET, which covers a solid 4-hour sync window. We also lean on async Slack and Loom updates so work moves even while both sides sleep.',
+      },
+      {
+        question: 'Do you support EU payment gateways?',
+        answer:
+          'Yes. We integrate Stripe (EU), Mollie, Klarna, and other EU-preferred payment processors. We are also familiar with EU VAT / OSS requirements for e-commerce.',
       },
     ],
-    image: '/Choice Wheel.png',
-    imageAlt:
-      'Brooklyn, NY skyline — Dynamic.IO web design and mobile app development for Brooklyn',
+    image: '/Europe.jpg',
+    imageAlt: 'Dynamic.IO — web development and mobile app agency for European businesses',
   },
+
   {
-    slug: 'fort-lauderdale',
-    displayName: 'Fort Lauderdale, FL',
-    shortName: 'Fort Lauderdale',
-    region: 'FL',
-    regionName: 'Florida',
-    country: 'United States',
-    latitude: 26.1224,
-    longitude: -80.1373,
-    tier: 'primary',
-    metaTitle: 'Web Development & App Agency in Fort Lauderdale | Dynamic.IO',
+    slug: 'middle-east',
+    displayName: 'Middle East (Remote)',
+    shortName: 'Middle East',
+    region: 'ME',
+    regionName: 'Middle East',
+    country: 'International',
+    latitude: 24.7136,
+    longitude: 46.6753,
+    tier: 'remote',
+    metaTitle: 'Web Development & App Agency for Middle East Businesses | Dynamic.IO',
     metaDescription:
-      'Web design and mobile app development for Fort Lauderdale businesses — yacht, hospitality, real estate. In-person discovery from our Miami HQ.',
-    heading: 'Web Development & Mobile App Agency in Fort Lauderdale',
-    subhead: 'For Broward County and the Fort Lauderdale business community.',
+      'Dynamic.IO builds websites and mobile apps for businesses in the UAE, Saudi Arabia, Qatar, Kuwait, and across the Middle East. Arabic-friendly, remote-first.',
+    heading: 'Web Development & App Development for Middle East Businesses',
+    subhead: 'Arabic-friendly, remote-first for UAE, KSA, Qatar & beyond.',
     answerFirst:
-      'Dynamic.IO is a web development and mobile app agency serving Fort Lauderdale and Broward County from our Miami, FL headquarters. We build modern websites, iOS and Android apps, and e-commerce stores for Fort Lauderdale yacht, hospitality, real estate, and professional service businesses — with in-person discovery and design reviews available across Broward.',
+      'Dynamic.IO works with Middle East businesses remotely — building high-performance websites, iOS and Android apps, and e-commerce platforms for clients in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and beyond. We have native Arabic-language experience and deep familiarity with regional payment gateways, right-to-left (RTL) layouts, and the cultural nuances that make digital products succeed in the GCC market.',
     neighborhoods: [
-      'Downtown Fort Lauderdale',
-      'Las Olas',
-      'Flagler Village',
-      'Wilton Manors',
-      'Hollywood',
-      'Pembroke Pines',
-      'Coral Springs',
-      'Plantation',
-      'Davie',
-      'Pompano Beach',
+      'Dubai',
+      'Abu Dhabi',
+      'Riyadh',
+      'Jeddah',
+      'Doha',
+      'Kuwait City',
+      'Manama',
+      'Muscat',
+      'Sharjah',
+      'Ajman',
+      'DIFC',
+      'Business Bay',
+      'KAEC',
+      'NEOM',
     ],
     industries: [
-      'Yacht & marine',
-      'Hospitality & restaurants',
-      'Real estate',
-      'Professional services',
-      'Healthcare',
-      'E-commerce',
+      'Real estate & PropTech',
+      'Hospitality & luxury',
+      'E-commerce & retail',
+      'Fintech & Islamic finance',
+      'Government & smart city',
+      'Oil & energy services',
+      'Healthcare & wellness',
+      'Education & EdTech',
     ],
     whyHere: [
-      'In-person meetings across Fort Lauderdale and Broward County.',
-      'Strong yacht, hospitality, and real-estate portfolio.',
-      'Same Eastern Time Zone.',
-      'Bilingual English / Spanish.',
+      'Native Arabic language capability — RTL layouts and bilingual EN/AR builds.',
+      'Familiar with GCC payment gateways: Tap, PayTabs, HyperPay, Apple Pay.',
+      'Experience with Saudi Vision 2030 and UAE e-government digital projects.',
+      'Async workflow designed for the large time-zone gap (ET ↔ GST/AST).',
     ],
     stats: [
-      { label: 'Broward clients', value: '15+' },
-      { label: 'Avg. project time', value: '6 weeks' },
-      { label: 'Years in South Florida', value: '5+' },
+      { label: 'Middle East clients', value: '8+' },
+      { label: 'Languages', value: 'EN / AR / ES' },
+      { label: 'GCC markets served', value: '5+' },
     ],
     faqs: [
       {
-        question: 'Do you serve Fort Lauderdale businesses?',
+        question: 'Do you work with businesses in the UAE, Saudi Arabia, and Qatar?',
         answer:
-          'Yes. Fort Lauderdale and Broward County are core service areas for Dynamic.IO. We offer in-person discovery, design review, and stakeholder workshops anywhere in Broward.',
+          'Yes. We work with clients across the GCC — UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman — fully remotely. We have delivered websites and apps for hospitality, real estate, fintech, and government clients in the region.',
       },
       {
-        question: 'How much does a website cost in Fort Lauderdale?',
+        question: 'Do you build Arabic / RTL websites and apps?',
         answer:
-          'Most Fort Lauderdale marketing sites cost between $5,000 and $25,000. E-commerce sites start around $10,000. Custom apps and SaaS platforms start at $25,000.',
+          'Yes. We have native Arabic language capability and experience building fully bilingual (English + Arabic) websites and React Native apps with proper RTL layout, Arabic typography, and bidirectional text handling.',
+      },
+      {
+        question: 'How do you handle the time zone difference with the Middle East?',
+        answer:
+          'The Gulf Standard Time (GST) is UTC+4, which is 8 hours ahead of US Eastern Time. We schedule a shared window at 9–11 AM ET (5–7 PM GST) for live calls and rely on detailed async Loom updates and Slack threads so work progresses 24 hours a day.',
+      },
+      {
+        question: 'Do you support GCC payment gateways?',
+        answer:
+          'Yes. We integrate Tap Payments, PayTabs, HyperPay, Telr, and Apple Pay for GCC clients, and can accommodate Islamic finance (no-interest) checkout flows.',
+      },
+      {
+        question: 'Can you help with Saudi Vision 2030 or UAE digital transformation projects?',
+        answer:
+          'Yes. We have experience delivering web platforms and mobile apps that align with Vision 2030 sector priorities (tourism, entertainment, PropTech) and UAE Smart Government digital service standards.',
       },
     ],
-    image: '/InviteUs.png',
-    imageAlt:
-      'Fort Lauderdale, FL — Dynamic.IO web development and mobile app agency serving Broward County',
+    image: '/Egypt.jpg',
+    imageAlt: 'Dynamic.IO — web development and app agency for UAE, Saudi Arabia, Qatar, and the Middle East',
   },
 ]
 
@@ -446,5 +475,10 @@ export function getLocationBySlug(slug: string): Location | undefined {
   return locations.find((l) => l.slug === slug)
 }
 
-export const primaryLocations = locations.filter((l) => l.tier === 'primary')
-export const secondaryLocations = locations.filter((l) => l.tier === 'secondary')
+export const inPersonLocations = locations.filter((l) => l.tier === 'in-person')
+export const remoteLocations = locations.filter((l) => l.tier === 'remote')
+
+/** @deprecated use inPersonLocations / remoteLocations */
+export const primaryLocations = inPersonLocations
+/** @deprecated use inPersonLocations / remoteLocations */
+export const secondaryLocations = remoteLocations

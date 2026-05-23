@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const locationRoutes: MetadataRoute.Sitemap = locations.map((l) => ({
     url: `${siteUrl}/locations/${l.slug}`,
     changeFrequency: 'monthly',
-    priority: l.tier === 'primary' ? 0.9 : 0.85,
+    priority: l.tier === 'in-person' ? 0.9 : 0.85,
     lastModified,
   }))
 

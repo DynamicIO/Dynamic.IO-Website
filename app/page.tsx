@@ -89,10 +89,10 @@ export default function Home() {
               </strong>{' '}
               that builds high-performance websites, iOS and Android apps, 3D
               web experiences, and provides senior-level technology consulting.
-              We work in person with clients across South Florida — Brickell,
-              Wynwood, Coral Gables, Doral, Miami Beach, Fort Lauderdale — and
-              remotely with businesses nationwide. Every service below has a
-              dedicated page with pricing, FAQs, and our process.
+              We meet clients <strong>in person</strong> across South Florida
+              and New York City, and serve the rest of the USA, Europe, and the
+              Middle East <strong>fully remotely</strong>. Every service below
+              has a dedicated page with pricing, FAQs, and our process.
             </p>
           </div>
 
@@ -179,9 +179,9 @@ export default function Home() {
               Web & app development, wherever you build
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Headquartered in <strong>Miami, FL</strong> with in-person service across
-              South Florida. Remote-served clients in <strong>New York City</strong>,
-              Brooklyn, Manhattan, and across the US.
+              In-person in <strong>Miami</strong> and <strong>New York City</strong>.
+              Remote across the rest of the <strong>USA</strong>,{' '}
+              <strong>Europe</strong>, and the <strong>Middle East</strong>.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export default function Home() {
                   {loc.shortName}
                 </div>
                 <div className="text-xs text-gray-500">
-                  {loc.region} · {loc.tier === 'primary' ? 'In-person' : 'Remote'}
+                  {loc.region} · {loc.tier === 'in-person' ? 'In-person' : 'Remote'}
                 </div>
               </Link>
             ))}

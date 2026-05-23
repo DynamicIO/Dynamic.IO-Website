@@ -17,11 +17,29 @@ const nextConfig = {
   },
 
   /**
-   * 301 redirects from common legacy URLs and old anchor-style paths to the
-   * new dedicated pages. Add new redirects here when you change a URL.
+   * 301 redirects — domain canonicalization + legacy URL clean-up.
+   *
+   * Domain rules: redirect every non-www and the .vercel.app alias to the
+   * primary domain (www.dynamicio.net) so all SEO authority consolidates
+   * on one URL. Note: Vercel also applies its own domain redirect at the
+   * edge before Next.js even runs, but this acts as a belt-and-suspenders
+   * fallback for any proxied or custom-origin requests.
    */
   async redirects() {
     return [
+      // Canonical domain — redirect apex and .vercel.app alias to www
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'dynamicio.net' }],
+        destination: 'https://www.dynamicio.net/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'dynamicio.vercel.app' }],
+        destination: 'https://www.dynamicio.net/:path*',
+        permanent: true,
+      },
       // Old SPA-style anchor URLs
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/home', destination: '/', permanent: true },

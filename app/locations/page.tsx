@@ -9,8 +9,8 @@ import Breadcrumbs from '../components/Breadcrumbs'
 import { JsonLd } from '../components/JsonLd'
 import {
   locations,
-  primaryLocations,
-  secondaryLocations,
+  inPersonLocations,
+  remoteLocations,
 } from '@/lib/locations'
 import {
   webPageSchema,
@@ -18,9 +18,9 @@ import {
   itemListSchema,
 } from '@/lib/schema'
 
-const title = 'Service Areas — Web & App Development | Miami, NYC, Brooklyn'
+  const title = 'Service Areas — Web & App Development | Miami, NYC, USA, Europe, Middle East'
 const description =
-  'Dynamic.IO serves businesses across Miami, NYC, Manhattan, Brooklyn, Fort Lauderdale, and beyond. Local web development and mobile app expertise wherever you are.'
+  'Dynamic.IO meets clients in person in Miami and NYC, and serves the rest of USA, Europe, and the Middle East fully remotely. Same senior-level quality everywhere.'
 
 export const metadata: Metadata = {
   title,
@@ -67,44 +67,45 @@ export default function LocationsHubPage() {
               <span className="text-primary-500">Service Areas</span>
             </h1>
             <p className="text-xl text-gray-700 dark:text-gray-200 max-w-3xl leading-relaxed">
-              Dynamic.IO is headquartered in Miami, FL and serves clients
-              across South Florida in person, plus New York City, Brooklyn,
-              Manhattan, and the rest of the US remotely. Pick your city below
-              for a fixed-price quote and locally-relevant case studies.
+              Dynamic.IO meets clients <strong>in person</strong> in Miami (our
+              HQ) and New York City. We serve the rest of the USA, Europe, and
+              the Middle East <strong>fully remotely</strong> — same senior
+              engineers, same fixed-price model, same 48-hour delivery on
+              proposals.
             </p>
           </header>
 
-          {/* Primary */}
-          <section aria-labelledby="primary-loc" className="mb-16">
+          {/* In-person */}
+          <section aria-labelledby="inperson-loc" className="mb-16">
             <div className="flex items-center gap-2 mb-6">
               <Building2 className="w-5 h-5 text-primary-500" />
               <h2
-                id="primary-loc"
+                id="inperson-loc"
                 className="text-2xl font-bold text-gray-900 dark:text-white"
               >
-                In-person markets (South Florida)
+                In-person markets
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {primaryLocations.map((loc) => (
+              {inPersonLocations.map((loc) => (
                 <LocationCard key={loc.slug} loc={loc} />
               ))}
             </div>
           </section>
 
-          {/* Secondary */}
-          <section aria-labelledby="secondary-loc" className="mb-16">
+          {/* Remote */}
+          <section aria-labelledby="remote-loc" className="mb-16">
             <div className="flex items-center gap-2 mb-6">
               <MapPin className="w-5 h-5 text-primary-500" />
               <h2
-                id="secondary-loc"
+                id="remote-loc"
                 className="text-2xl font-bold text-gray-900 dark:text-white"
               >
-                Remote-served markets (NYC metro)
+                Remote-served markets
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {secondaryLocations.map((loc) => (
+              {remoteLocations.map((loc) => (
                 <LocationCard key={loc.slug} loc={loc} />
               ))}
             </div>
@@ -112,11 +113,11 @@ export default function LocationsHubPage() {
 
           <section className="rounded-2xl bg-gradient-to-r from-primary-500 to-purple-600 text-white p-8 md:p-12 text-center">
             <h2 className="text-3xl font-bold mb-3">
-              Outside these cities? We still want to talk.
+              Wherever you are, let&apos;s build something great.
             </h2>
             <p className="text-lg opacity-90 mb-6">
-              We work remotely with clients across the US, Canada, the UK, the
-              EU, and the Middle East. Same fixed-price model wherever you are.
+              In-person in Miami and NYC. Remote across the rest of the USA,
+              Europe, and the Middle East. Same fixed-price model everywhere.
             </p>
             <Link
               href="/contact"
@@ -155,12 +156,12 @@ function LocationCard({
         <div className="absolute top-3 left-3">
           <span
             className={`px-3 py-1 rounded-full text-xs font-medium ${
-              loc.tier === 'primary'
+              loc.tier === 'in-person'
                 ? 'bg-primary-500 text-white'
                 : 'bg-gray-900 text-white'
             }`}
           >
-            {loc.tier === 'primary' ? 'In-person' : 'Remote'}
+            {loc.tier === 'in-person' ? 'In-person' : 'Remote'}
           </span>
         </div>
       </div>

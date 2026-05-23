@@ -65,12 +65,12 @@ export const services: Service[] = [
     slug: 'web-development-company',
     title: 'Web Development',
     navLabel: 'Web Development',
-    heading: 'Web Development Company in Miami, FL',
+    heading: 'Web Development Company — Custom Websites & Web Apps',
     metaTitle: 'Web Development Company Miami FL | Next.js & React | Dynamic.IO',
     metaDescription:
-      'Dynamic.IO is a top web development company in Miami, FL. Custom Next.js and React websites for businesses across Miami-Dade, Brickell, Coral Gables, and South Florida.',
+      'Dynamic.IO is a top web development company in Miami, FL. Custom Next.js and React websites for businesses across Miami-Dade, Brickell, Coral Gables, South Florida, NYC, and remote clients in the USA, Europe, and Middle East.',
     answerFirst:
-      'Dynamic.IO is a web development company based in Miami, FL that builds custom, SEO-optimized websites and web applications using Next.js, React, and TypeScript. We serve businesses across Miami-Dade, Broward, and Palm Beach counties — and remote clients nationwide — with a focus on Core Web Vitals, accessibility, and conversion-ready design.',
+      'Dynamic.IO is a web development company that builds custom, SEO-optimized websites and web applications using Next.js, React, and TypeScript. We work with businesses across the USA, Europe, and the Middle East — in person for clients in Miami and New York City, and fully remote everywhere else — with a focus on Core Web Vitals, accessibility, and conversion-ready design.',
     shortDescription:
       'Custom websites and web applications built with cutting-edge technologies for optimal performance, SEO, and user experience.',
     features: [
@@ -92,14 +92,14 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        question: 'What does a web development company in Miami do?',
+        question: 'What does a web development company do?',
         answer:
-          'A Miami web development company designs, builds, deploys, and maintains websites and web applications for local and national businesses. At Dynamic.IO we cover strategy, UX, front-end, back-end, SEO, and ongoing performance optimization for clients across Miami-Dade, Broward, and Palm Beach counties.',
+          'A web development company designs, builds, deploys, and maintains websites and web applications. At Dynamic.IO we cover strategy, UX, front-end, back-end, SEO, and ongoing performance optimization — for startups, SMBs, and enterprises across the US, Europe, and the Middle East.',
       },
       {
-        question: 'Do you work with businesses outside of Miami?',
+        question: 'Do you work with international businesses?',
         answer:
-          'Yes. We work in-person with clients across South Florida — Miami, Miami Beach, Brickell, Coral Gables, Doral, Fort Lauderdale, Boca Raton — and remotely with clients across the US, Latin America, Europe, and the Middle East.',
+          'Yes. We meet clients in person in Miami and New York City, and serve the rest of the USA, Europe, and the Middle East fully remotely — same senior engineers, same fixed-price model.',
       },
       {
         question: 'How long does it take to build a custom website?',
@@ -107,9 +107,9 @@ export const services: Service[] = [
           'A marketing site typically takes 3–6 weeks. A custom web application with authentication, dashboards, and integrations usually takes 8–16 weeks depending on scope.',
       },
       {
-        question: 'How much does a custom website cost in Miami?',
+        question: 'How much does a custom website cost?',
         answer:
-          'Most Miami small-business marketing sites range from $5,000–$25,000. Web applications start around $20,000 and scale based on features. We provide fixed-price quotes after a free discovery call.',
+          'Most small-business marketing sites range from $5,000–$25,000. Web applications start around $20,000 and scale based on features. We provide fixed-price quotes after a free discovery call.',
       },
       {
         question: 'Will my new website be SEO optimized?',
@@ -136,12 +136,12 @@ export const services: Service[] = [
     slug: 'mobile-application-company',
     title: 'App Development',
     navLabel: 'App Development',
-    heading: 'Mobile App Development Company in Miami, FL',
+    heading: 'Mobile App Development Company — iOS & Android',
     metaTitle: 'Mobile App Development Company Miami | iOS & Android | Dynamic.IO',
     metaDescription:
-      'Miami mobile app development company building iOS, Android, and cross-platform apps with React Native. App Store submission and ASO included for South Florida businesses.',
+      'Miami mobile app development company building iOS, Android, and cross-platform apps with React Native. App Store submission and ASO included. Serving USA, Europe, and the Middle East.',
     answerFirst:
-      'Dynamic.IO is a mobile app development company in Miami, FL that builds native and cross-platform iOS and Android apps using React Native and Expo. We work with startups in Brickell and Wynwood, established South Florida brands, and remote clients nationwide — handling design, development, App Store / Google Play submission, and post-launch growth in a single engagement.',
+      'Dynamic.IO is a mobile app development company that builds native and cross-platform iOS and Android apps using React Native and Expo. We work with startups and established brands across the USA, Europe, and the Middle East — handling design, development, App Store / Google Play submission, and post-launch growth in a single engagement.',
     shortDescription:
       'Native and cross-platform mobile applications that deliver seamless experiences across all devices.',
     features: [
@@ -163,14 +163,14 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        question: 'What does a mobile app development company in Miami do?',
+        question: 'What does a mobile app development company do?',
         answer:
-          'A Miami mobile app development company designs, builds, and launches iOS and Android apps for local and national businesses. Dynamic.IO is based in Miami and covers UX, development, App Store submission, and ongoing growth in a single engagement.',
+          'A mobile app development company designs, builds, and launches iOS and Android apps. Dynamic.IO covers UX, development, App Store / Google Play submission, and ongoing growth in a single fixed-price engagement — for clients across the USA, Europe, and the Middle East.',
       },
       {
-        question: 'Do you work with Miami businesses in person?',
+        question: 'Do you offer in-person meetings?',
         answer:
-          'Yes. We are based in Miami, FL and meet local clients in person across Brickell, Wynwood, Coral Gables, Doral, Miami Beach, and Fort Lauderdale. Remote clients across the US and internationally work with us over Zoom.',
+          'Yes. We meet clients in person in Miami and New York City. Clients across the rest of the USA, Europe, and the Middle East work with us fully remotely over Zoom and Slack.',
       },
       {
         question: 'Should I choose native or cross-platform app development?',
@@ -207,12 +207,12 @@ export const services: Service[] = [
     slug: '3d-web-development-company',
     title: '3D Development',
     navLabel: '3D Development',
-    heading: '3D Web Development & WebGL Agency in Miami',
+    heading: '3D Web Development & WebGL Agency',
     metaTitle: '3D Web Development Company Miami | WebGL & Three.js | Dynamic.IO',
     metaDescription:
-      'Miami-based 3D web development agency. Immersive WebGL, Three.js, and AR/VR experiences for South Florida brands, hospitality, and e-commerce.',
+      'Miami-based 3D web development agency. Immersive WebGL, Three.js, and AR/VR experiences for hospitality, e-commerce, and brands across the USA, Europe, and the Middle East.',
     answerFirst:
-      'Dynamic.IO is a 3D web development company in Miami, FL that builds interactive 3D experiences, product configurators, and AR/VR features using Three.js, React Three Fiber, and WebGL. We help South Florida hospitality, real-estate, and e-commerce brands — plus remote clients nationwide — turn flat product pages into immersive, conversion-driving stories that work on every device.',
+      'Dynamic.IO is a 3D web development company that builds interactive 3D experiences, product configurators, and AR/VR features using Three.js, React Three Fiber, and WebGL. We help hospitality, real-estate, and e-commerce brands across the USA, Europe, and the Middle East turn flat product pages into immersive, conversion-driving stories that work on every device.',
     shortDescription:
       'Immersive 3D experiences and interactive visualizations that bring your ideas to life in stunning detail.',
     features: [
@@ -268,12 +268,12 @@ export const services: Service[] = [
     slug: 'technology-consulting-services',
     title: 'Consulting',
     navLabel: 'Consulting',
-    heading: 'Technology Consulting Services in Miami, FL',
+    heading: 'Technology Consulting Services — Fractional CTO & Audits',
     metaTitle: 'Technology Consulting Miami | Fractional CTO & Audits | Dynamic.IO',
     metaDescription:
-      'Miami-based technology consulting and fractional CTO services. Architecture reviews, SEO audits, and digital transformation for South Florida businesses.',
+      'Miami-based technology consulting and fractional CTO services. Architecture reviews, SEO audits, and digital transformation for businesses in the USA, Europe, and the Middle East.',
     answerFirst:
-      'Dynamic.IO provides technology consulting and fractional CTO services in Miami, FL for businesses planning a new product, scaling an existing one, or modernizing legacy systems. We work in person with South Florida companies and remotely with clients nationwide, delivering actionable architecture, SEO, and performance audits — usually within 2 weeks — so your team can move forward with confidence.',
+      'Dynamic.IO provides technology consulting and fractional CTO services for businesses planning a new product, scaling an existing one, or modernizing legacy systems. We serve clients across the USA, Europe, and the Middle East — delivering actionable architecture, SEO, and performance audits usually within 2 weeks — so your team can move forward with confidence.',
     shortDescription:
       'Strategic technology consulting to help businesses make informed decisions about their digital transformation.',
     features: [
@@ -324,12 +324,12 @@ export const services: Service[] = [
     slug: 'website-performance-optimization',
     title: 'Performance Optimization',
     navLabel: 'Performance Optimization',
-    heading: 'Website Performance Optimization Services in Miami',
+    heading: 'Website Performance Optimization Services',
     metaTitle: 'Website Performance Optimization Miami | Core Web Vitals | Dynamic.IO',
     metaDescription:
-      'Miami website performance optimization. Boost Core Web Vitals, LCP, INP, and Lighthouse scores. Measurable wins in weeks for South Florida businesses.',
+      'Website performance optimization by Dynamic.IO — based in Miami, FL. Boost Core Web Vitals, LCP, INP, and Lighthouse scores for businesses in the USA, Europe, and the Middle East.',
     answerFirst:
-      'Website performance optimization reduces load time and improves Core Web Vitals (LCP, INP, CLS) so your site ranks higher in Google and converts more visitors. Dynamic.IO — based in Miami, FL — routinely takes Lighthouse scores from the 40s into the 90s within two sprints, for both local South Florida businesses and remote clients across the US.',
+      'Website performance optimization reduces load time and improves Core Web Vitals (LCP, INP, CLS) so your site ranks higher in Google and converts more visitors. Dynamic.IO routinely takes Lighthouse scores from the 40s into the 90s within two sprints — for startups, e-commerce stores, and enterprise platforms across the USA, Europe, and the Middle East.',
     shortDescription:
       'Lightning-fast loading times and Core Web Vitals improvements that boost SEO rankings.',
     features: [
@@ -379,12 +379,12 @@ export const services: Service[] = [
     slug: 'web-security-implementation',
     title: 'Security Implementation',
     navLabel: 'Security',
-    heading: 'Web Security Implementation Services in Miami',
+    heading: 'Web Security Implementation Services',
     metaTitle: 'Web Security Services Miami | OWASP, SOC 2, HIPAA | Dynamic.IO',
     metaDescription:
-      'Miami web application security services. OWASP Top 10 hardening, SOC 2, GDPR, and HIPAA readiness for South Florida fintech, health, and SaaS businesses.',
+      'Web application security by Dynamic.IO (Miami, FL). OWASP Top 10 hardening, SOC 2, GDPR, and HIPAA readiness for fintech, health, and SaaS businesses in the USA, Europe, and Middle East.',
     answerFirst:
-      'Web security implementation hardens your application against the OWASP Top 10 (XSS, CSRF, injection, broken auth, etc.), encrypts data at rest and in transit, and prepares you for SOC 2, GDPR, or HIPAA compliance. Dynamic.IO is based in Miami, FL and embeds security into every layer — from CSP headers to database row-level policies — for South Florida fintech, healthcare, and SaaS businesses.',
+      'Web security implementation hardens your application against the OWASP Top 10 (XSS, CSRF, injection, broken auth, etc.), encrypts data at rest and in transit, and prepares you for SOC 2, GDPR, or HIPAA compliance. Dynamic.IO embeds security into every layer — from CSP headers to database row-level policies — for fintech, healthcare, and SaaS businesses across the USA, Europe, and the Middle East.',
     shortDescription:
       'Enterprise-grade security measures that protect your application and users.',
     features: [
@@ -429,12 +429,12 @@ export const services: Service[] = [
     slug: 'ui-ux-design-services',
     title: 'UI/UX Design',
     navLabel: 'UI/UX Design',
-    heading: 'UI / UX Design Services in Miami, FL',
+    heading: 'UI / UX Design Services — Product Design & Figma',
     metaTitle: 'UI/UX Design Agency Miami | Product Design & Figma | Dynamic.IO',
     metaDescription:
-      'Miami UI/UX design agency. Conversion-focused product design, Figma prototypes, and design systems for South Florida startups and brands.',
+      'UI/UX design agency based in Miami, FL. Conversion-focused product design, Figma prototypes, and design systems for startups and brands in the USA, Europe, and Middle East.',
     answerFirst:
-      'UI/UX design is the practice of designing interfaces (UI) and end-to-end user flows (UX) that are both beautiful and easy to use. Dynamic.IO is a Miami-based product design agency that delivers research-backed designs in Figma — wireframes, prototypes, and full design systems — that ship directly into your codebase, for both local South Florida brands and remote clients across the US.',
+      'UI/UX design is the practice of designing interfaces (UI) and end-to-end user flows (UX) that are both beautiful and easy to use. Dynamic.IO is a product design agency that delivers research-backed designs in Figma — wireframes, prototypes, and full design systems — that ship directly into your codebase, for startups and established brands across the USA, Europe, and the Middle East.',
     shortDescription:
       'Beautiful and intuitive interfaces grounded in user research and conversion best practices.',
     features: [
@@ -480,12 +480,12 @@ export const services: Service[] = [
     slug: 'database-architecture-services',
     title: 'Database Architecture',
     navLabel: 'Database Architecture',
-    heading: 'Database Architecture & Engineering Services in Miami',
+    heading: 'Database Architecture & Engineering Services',
     metaTitle: 'Database Architecture Services Miami | Postgres & MongoDB | Dynamic.IO',
     metaDescription:
-      'Miami database architecture services. Postgres, MongoDB, Supabase, and DynamoDB schema design and optimization for South Florida SaaS and fintech.',
+      'Database architecture by Dynamic.IO (Miami, FL). Postgres, MongoDB, Supabase, and DynamoDB schema design and optimization for SaaS and fintech across the USA, Europe, and Middle East.',
     answerFirst:
-      'Database architecture is the design of data models, indexes, partitioning, and replication that keeps your app fast as it scales. Dynamic.IO — a Miami, FL software engineering team — designs and tunes Postgres, MongoDB, Supabase, and DynamoDB schemas so your queries stay under 100ms even at millions of rows, for both South Florida SaaS / fintech businesses and remote clients nationwide.',
+      'Database architecture is the design of data models, indexes, partitioning, and replication that keeps your app fast as it scales. Dynamic.IO designs and tunes Postgres, MongoDB, Supabase, and DynamoDB schemas so your queries stay under 100ms even at millions of rows — for SaaS and fintech businesses across the USA, Europe, and the Middle East.',
     shortDescription:
       'Scalable, performant data solutions designed for growth from day one.',
     features: [

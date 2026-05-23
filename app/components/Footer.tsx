@@ -217,10 +217,9 @@ export default function Footer() {
           </h2>
           <p className="text-gray-400 text-sm max-w-3xl mb-3">
             {siteConfig.name} is headquartered in {siteConfig.address.city},{' '}
-            {siteConfig.address.region}, with in-person service across
-            Miami-Dade, Broward, and Palm Beach counties — plus remote-served
-            clients in New York City (Manhattan, Brooklyn, Queens) and across
-            the US.
+            {siteConfig.address.region}. We meet clients <strong>in person</strong>{' '}
+            across South Florida and New York City. We serve the rest of the USA,
+            Europe, and the Middle East <strong>fully remotely</strong>.
           </p>
           <ul className="flex flex-wrap gap-2 text-xs">
             {siteConfig.serviceAreas.map((area) => {

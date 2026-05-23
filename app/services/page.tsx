@@ -18,9 +18,9 @@ import {
 } from '@/lib/schema'
 import { siteConfig } from '@/lib/seo'
 
-const title = 'Web Development & Mobile App Services in Miami, FL'
+const title = 'Web Development & Mobile App Services | Dynamic.IO'
 const description =
-  'Explore Dynamic.IO services in Miami, FL: web development, mobile app development, 3D web, technology consulting, SEO performance, security, UI/UX, and database architecture for South Florida businesses.'
+  'Dynamic.IO services: web development, mobile app development, 3D web, technology consulting, performance optimization, security, UI/UX design, and database architecture — for businesses in the USA, Europe, and the Middle East.'
 
 export const metadata: Metadata = {
   title,
@@ -67,16 +67,15 @@ export default function ServicesPage() {
 
           <header className="mt-6 mb-12">
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              Miami Web Development & Mobile App{' '}
+              Web Development & Mobile App{' '}
               <span className="text-primary-500">Services</span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl leading-relaxed">
-              Dynamic.IO is a web development and mobile app agency based in
-              Miami, FL. We offer eight focused services across web, mobile,
-              3D, and strategy — for businesses across Miami-Dade, Broward,
-              Palm Beach, and remote clients nationwide. Each service has a
-              dedicated page with capabilities, process, pricing guidance, and
-              FAQs.
+              Dynamic.IO offers eight focused services across web, mobile, 3D,
+              and strategy — for businesses across the USA, Europe, and the
+              Middle East. We meet clients in person in Miami and New York City,
+              and work fully remote everywhere else. Each service has a dedicated
+              page with capabilities, process, pricing guidance, and FAQs.
             </p>
           </header>
 

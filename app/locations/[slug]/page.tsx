@@ -57,7 +57,11 @@ export function generateMetadata({
      * Yandex / DuckDuckGo crawlers.
      */
     other: {
-      'geo.region': `US-${loc.region}`,
+      // US markets → US-FL / US-NY; international markets use their own code
+      'geo.region':
+        loc.country === 'United States'
+          ? `US-${loc.region}`
+          : loc.region,
       'geo.placename': loc.shortName,
       'geo.position': `${loc.latitude};${loc.longitude}`,
       ICBM: `${loc.latitude}, ${loc.longitude}`,
@@ -108,8 +112,8 @@ export default function LocationPage({
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-sm font-medium mb-4">
                 <MapPin className="w-4 h-4" />
-                {loc.tier === 'primary'
-                  ? `In-person market — based here`
+                {loc.tier === 'in-person'
+                  ? `In-person market — we meet you here`
                   : `Remote-served from Miami, FL`}
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-5">
