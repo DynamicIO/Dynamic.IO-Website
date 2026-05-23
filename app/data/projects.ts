@@ -31,7 +31,29 @@ export const projects: Project[] = [
     technologies: ['React Native', 'Mobile Development', 'Cross-platform', 'Native Features']
   },
 
-  // 3. Flying Birdie 2
+  // 3. PassGen Pro
+  {
+    id: 'passgen-pro-app',
+    title: 'PassGen Pro',
+    description: 'Advanced password generator and manager for mobile with security features and encrypted storage.',
+    category: 'app',
+    url: 'https://apps.apple.com/us/app/passgen-pro/id6760671887',
+    image: '/PassGen Pro.PNG',
+    technologies: ['React Native', 'Security', 'Encryption', 'Password Management', 'Secure Storage']
+  },
+
+  // 4. Dynamic Tasks
+  {
+    id: 'task-reminder-app',
+    title: 'Dynamic Tasks',
+    description: 'Productivity app to manage tasks and set reminders with an intuitive interface.',
+    category: 'app',
+    url: 'https://apps.apple.com/us/app/dynamic-tasks/id6761499588',
+    image: '/Task Reminder.PNG',
+    technologies: ['React Native', 'Push Notifications', 'Task Management', 'Local Storage', 'Productivity']
+  },
+
+  // 5. Flying Birdie 2
   {
     id: 'flying-birdie-2',
     title: 'Flying Birdie 2',
@@ -329,29 +351,7 @@ export const projects: Project[] = [
     technologies: ['React Native', 'Game Logic', 'Animation', 'Mobile UI']
   },
 
-  // 29. Task Reminder
-  {
-    id: 'task-reminder-app',
-    title: 'Task Reminder',
-    description: 'Productivity app to manage tasks and set reminders with an intuitive interface.',
-    category: 'app',
-    url: '#',
-    image: '/Task Reminder.PNG',
-    technologies: ['React Native', 'Push Notifications', 'Task Management', 'Local Storage', 'Productivity']
-  },
-
-  // 30. PassGen Pro
-  {
-    id: 'passgen-pro-app',
-    title: 'PassGen Pro',
-    description: 'Advanced password generator and manager for mobile with security features and encrypted storage.',
-    category: 'app',
-    url: '#',
-    image: '/PassGen Pro.PNG',
-    technologies: ['React Native', 'Security', 'Encryption', 'Password Management', 'Secure Storage']
-  },
-
-  // 31. Meta Data Analyzer Mobile
+  // 29. Meta Data Analyzer Mobile
   {
     id: 'metadata-analyzer-app',
     title: 'Meta Data Analyzer',
