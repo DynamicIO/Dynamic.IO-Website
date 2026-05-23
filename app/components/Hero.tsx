@@ -3,14 +3,9 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Code, Palette, Zap } from 'lucide-react'
+import Link from 'next/link'
 
 export default function Hero() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
 
   return (
     <section
@@ -75,14 +70,35 @@ export default function Hero() {
             <span className="block">Dominate.</span>
           </motion.h1>
 
-          {/* Subtitle */}
+          {/* Subtitle — answer-first */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed mb-4"
           >
-            We craft high-performance digital experiences, from innovative web tools and apps to engaging games, 3D development, and expert consulting. Whether it's a website, extension, or something entirely new, we build solutions that push boundaries.
+            Dynamic.IO is a Miami-based{' '}
+            <Link
+              href="/services/web-development-company"
+              className="text-primary-500 hover:underline"
+            >
+              web development company
+            </Link>{' '}
+            building fast, SEO-optimized websites, mobile applications,{' '}
+            <Link
+              href="/services/3d-web-development-company"
+              className="text-primary-500 hover:underline"
+            >
+              3D web experiences
+            </Link>
+            , and providing senior{' '}
+            <Link
+              href="/services/technology-consulting-services"
+              className="text-primary-500 hover:underline"
+            >
+              technology consulting
+            </Link>
+            .
           </motion.p>
 
           {/* Stats */}
@@ -113,24 +129,20 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.7 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <motion.button
-              onClick={() => scrollToSection('projects')}
+            <Link
+              href="/projects"
               className="group px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-full font-semibold transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
             >
               View Our Work
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-            </motion.button>
-            
-            <motion.button
-              onClick={() => scrollToSection('contact')}
+            </Link>
+
+            <Link
+              href="/contact"
               className="px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-primary-500 hover:text-primary-500 dark:hover:text-primary-400 rounded-full font-semibold transition-all duration-300"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
             >
               Get In Touch
-            </motion.button>
+            </Link>
           </motion.div>
 
           {/* Floating Icons */}

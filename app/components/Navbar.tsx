@@ -2,127 +2,182 @@
 
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Sun, Moon, Linkedin, Mail } from 'lucide-react'
+import { Menu, X, Sun, Moon, Linkedin, Mail, ChevronDown } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
 import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { services } from '@/lib/services'
+
+interface NavItem {
+  name: string
+  href: string
+}
+
+const navItems: NavItem[] = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Locations', href: '/locations' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Contact', href: '/contact' },
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
-  const [activeSection, setActiveSection] = useState<string | null>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-    setIsOpen(false)
-  }
-
-  const navItems = [
-    { name: 'Home', id: 'hero' },
-    { name: 'About', id: 'about' },
-    { name: 'Projects', id: 'projects' },
-    { name: 'Services', id: 'services' },
-    { name: 'Contact', id: 'contact' },
-  ]
-
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const offsets = navItems.map(item => {
-        const el = document.getElementById(item.id);
-        return el ? { id: item.id, top: el.getBoundingClientRect().top } : null;
-      }).filter(Boolean) as { id: string, top: number }[];
-      const active = offsets.find(item => item.top > 0) || offsets[offsets.length - 1];
-      setActiveSection(active ? active.id : null);
-    };
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Prevent background scroll when mobile nav is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.classList.add('overflow-hidden');
-    } else {
-      document.body.classList.remove('overflow-hidden');
+      if (e.key === 'Escape') setIsOpen(false)
     }
-    return () => {
-      document.body.classList.remove('overflow-hidden');
-    };
-  }, [isOpen]);
+    window.addEventListener('keydown', handleEsc)
+    return () => window.removeEventListener('keydown', handleEsc)
+  }, [isOpen])
+
+  useEffect(() => {
+    if (isOpen) document.body.classList.add('overflow-hidden')
+    else document.body.classList.remove('overflow-hidden')
+    return () => document.body.classList.remove('overflow-hidden')
+  }, [isOpen])
+
+  // Close menus when route changes
+  useEffect(() => {
+    setIsOpen(false)
+    setServicesOpen(false)
+  }, [pathname])
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
 
   return (
     <motion.nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
-        ${isOpen
-          ? 'bg-white dark:bg-dark-bg shadow-lg'
-          : scrolled
+        ${
+          isOpen
+            ? 'bg-white dark:bg-dark-bg shadow-lg'
+            : scrolled
             ? 'bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md shadow-lg'
-            : 'bg-transparent'}
+            : 'bg-transparent'
+        }
       `}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
+      aria-label="Primary"
     >
       <div className="max-w-7xl mx-auto px-4 pr-8 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <motion.button
-            onClick={() => scrollToSection('hero')}
-            className="flex items-center cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Image
-              src="/logo.png"
-              alt="Dynamic.IO Logo"
-              width={120}
-              height={40}
-              className="h-8 w-auto"
-              priority
-            />
-          </motion.button>
+          <Link href="/" aria-label="Dynamic.IO home" className="flex items-center">
+            <motion.span
+              className="flex items-center"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Image
+                src="/logo.png"
+                alt="Dynamic.IO — Premium web development agency"
+                width={120}
+                height={40}
+                className="h-8 w-auto"
+                priority
+              />
+            </motion.span>
+          </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <motion.button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors duration-200"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                {item.name}
-              </motion.button>
-            ))}
-            
-            {/* Theme Toggle */}
+          <div className="hidden md:flex items-center space-x-6">
+            {navItems.map((item) =>
+              item.name === 'Services' ? (
+                <div
+                  key={item.name}
+                  className="relative"
+                  onMouseEnter={() => setServicesOpen(true)}
+                  onMouseLeave={() => setServicesOpen(false)}
+                >
+                  <Link
+                    href={item.href}
+                    className={`inline-flex items-center gap-1 transition-colors duration-200 ${
+                      isActive(item.href)
+                        ? 'text-primary-500 dark:text-primary-400'
+                        : 'text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400'
+                    }`}
+                    aria-haspopup="true"
+                    aria-expanded={servicesOpen}
+                  >
+                    {item.name}
+                    <ChevronDown className="w-4 h-4" />
+                  </Link>
+                  <AnimatePresence>
+                    {servicesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 6 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-72"
+                      >
+                        <div className="bg-white dark:bg-dark-card rounded-xl shadow-2xl border border-gray-100 dark:border-gray-800 p-2">
+                          <Link
+                            href="/services"
+                            className="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-900 dark:text-white hover:bg-primary-50 dark:hover:bg-primary-900/20"
+                          >
+                            All services →
+                          </Link>
+                          <div className="my-1 border-t border-gray-100 dark:border-gray-800" />
+                          <ul role="menu">
+                            {services.map((s) => (
+                              <li key={s.slug} role="none">
+                                <Link
+                                  role="menuitem"
+                                  href={`/services/${s.slug}`}
+                                  className="block px-3 py-2 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:bg-primary-50 hover:text-primary-600 dark:hover:bg-primary-900/20 dark:hover:text-primary-400"
+                                >
+                                  {s.navLabel}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`transition-colors duration-200 ${
+                    isActive(item.href)
+                      ? 'text-primary-500 dark:text-primary-400'
+                      : 'text-gray-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ),
+            )}
+
             <motion.button
               onClick={toggleTheme}
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </motion.button>
@@ -135,6 +190,7 @@ export default function Navbar() {
               className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              aria-label="Toggle theme"
             >
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </motion.button>
@@ -166,15 +222,19 @@ export default function Navbar() {
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                className="ml-auto w-4/5 max-w-xs h-full bg-white/90 dark:bg-dark-bg/95 shadow-2xl p-8 flex flex-col relative focus:outline-none"
-                onClick={e => e.stopPropagation()}
+                className="ml-auto w-4/5 max-w-xs h-full bg-white/95 dark:bg-dark-bg/95 shadow-2xl p-8 flex flex-col relative focus:outline-none overflow-y-auto"
+                onClick={(e) => e.stopPropagation()}
                 tabIndex={-1}
               >
-                {/* Logo at top */}
                 <div className="flex justify-center mb-8">
-                  <Image src="/logo.png" alt="Dynamic.IO Logo" width={100} height={32} className="h-8 w-auto" />
+                  <Image
+                    src="/logo.png"
+                    alt="Dynamic.IO Logo"
+                    width={100}
+                    height={32}
+                    className="h-8 w-auto"
+                  />
                 </div>
-                {/* Close button */}
                 <motion.button
                   onClick={() => setIsOpen(false)}
                   className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none"
@@ -184,53 +244,69 @@ export default function Navbar() {
                 >
                   <X size={28} />
                 </motion.button>
-                {/* Nav items with staggered animation */}
+
                 <motion.nav
-                  className="flex flex-col gap-6 mt-4"
+                  className="flex flex-col gap-4 mt-2"
                   initial="hidden"
                   animate="visible"
                   variants={{
                     hidden: {},
-                    visible: { transition: { staggerChildren: 0.08 } }
+                    visible: { transition: { staggerChildren: 0.05 } },
                   }}
+                  aria-label="Mobile"
                 >
                   {navItems.map((item) => (
-                    <motion.button
-                      key={item.id}
-                      onClick={() => {
-                        scrollToSection(item.id)
-                        setIsOpen(false)
-                      }}
-                      className={`text-2xl font-semibold px-2 py-2 rounded-lg text-left focus:outline-none transition-colors duration-200
-                        ${activeSection === item.id ? 'text-primary-500 dark:text-primary-400 bg-primary-100/60 dark:bg-primary-900/30' : 'text-gray-900 dark:text-white hover:text-primary-500 dark:hover:text-primary-400'}`}
+                    <motion.div
+                      key={item.name}
                       variants={{
                         hidden: { opacity: 0, x: 40 },
-                        visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 200, damping: 20 } }
+                        visible: { opacity: 1, x: 0 },
                       }}
-                      whileHover={{ scale: 1.07 }}
-                      whileTap={{ scale: 0.97 }}
                     >
-                      {item.name}
-                    </motion.button>
+                      <Link
+                        href={item.href}
+                        className={`block text-xl font-semibold px-2 py-2 rounded-lg ${
+                          isActive(item.href)
+                            ? 'text-primary-500 dark:text-primary-400 bg-primary-100/60 dark:bg-primary-900/30'
+                            : 'text-gray-900 dark:text-white hover:text-primary-500 dark:hover:text-primary-400'
+                        }`}
+                      >
+                        {item.name}
+                      </Link>
+                      {item.name === 'Services' && (
+                        <ul className="mt-1 ml-3 border-l border-gray-200 dark:border-gray-700">
+                          {services.map((s) => (
+                            <li key={s.slug}>
+                              <Link
+                                href={`/services/${s.slug}`}
+                                className="block py-1.5 pl-3 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-500"
+                              >
+                                {s.navLabel}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </motion.div>
                   ))}
                 </motion.nav>
-                {/* Theme toggle in overlay */}
-                <div className="mt-auto flex flex-col items-center gap-6">
-                  <motion.button
-                    onClick={toggleTheme}
-                    className="p-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 mt-8"
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                    aria-label="Toggle theme"
-                  >
-                    {theme === 'dark' ? <Sun size={24} /> : <Moon size={24} />}
-                  </motion.button>
-                  {/* Social icons */}
+
+                <div className="mt-auto pt-8 flex flex-col items-center gap-6">
                   <div className="flex gap-6 mt-2">
-                    <a href="#" className="text-gray-500 hover:text-primary-500 dark:hover:text-primary-400" aria-label="LinkedIn">
+                    <a
+                      href="https://www.linkedin.com/company/dynamic-io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-500 hover:text-primary-500 dark:hover:text-primary-400"
+                      aria-label="LinkedIn"
+                    >
                       <Linkedin size={28} />
                     </a>
-                    <a href="mailto:DYNAMIC.IO.USA@GMAIL.COM" className="text-gray-500 hover:text-primary-500 dark:hover:text-primary-400" aria-label="Email">
+                    <a
+                      href="mailto:DYNAMIC.IO.USA@GMAIL.COM"
+                      className="text-gray-500 hover:text-primary-500 dark:hover:text-primary-400"
+                      aria-label="Email"
+                    >
                       <Mail size={28} />
                     </a>
                   </div>
@@ -242,4 +318,4 @@ export default function Navbar() {
       </div>
     </motion.nav>
   )
-} 
+}

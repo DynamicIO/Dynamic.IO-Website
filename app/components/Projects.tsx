@@ -3,7 +3,8 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { ExternalLink, X, Filter } from 'lucide-react'
+import { ExternalLink, X, Filter, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { projects, getProjectsByCategory, type Project } from '../data/projects'
 import Image from 'next/image'
 
@@ -238,20 +239,29 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Visit Button */}
-                {selectedProject.url !== '#' && (
-                  <motion.a
-                    href={selectedProject.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                {/* Action buttons */}
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/projects/${selectedProject.id}`}
                     className="inline-flex items-center gap-2 px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-full font-semibold transition-colors duration-300"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
                   >
-                    Visit Live Site
-                    <ExternalLink className="w-5 h-5" />
-                  </motion.a>
-                )}
+                    View case study
+                    <ArrowRight className="w-5 h-5" />
+                  </Link>
+                  {selectedProject.url !== '#' && (
+                    <motion.a
+                      href={selectedProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-900 dark:text-white rounded-full font-semibold transition-colors duration-300"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      Visit Live Site
+                      <ExternalLink className="w-5 h-5" />
+                    </motion.a>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

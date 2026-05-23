@@ -1,0 +1,21 @@
+{
+  "name": "Dynamic.IO",
+  "short_name": "Dynamic.IO",
+  "description": "Premium web development, mobile app, 3D, and consulting agency based in Miami, FL.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -370,4 +370,15 @@ export const getProjectsByCategory = (category: string) => {
   return projects.filter(project => project.category === category)
 }
 
+export const getProjectBySlug = (slug: string): Project | undefined =>
+  projects.find(p => p.id === slug)
+
+export const categoryLabels: Record<Project['category'], string> = {
+  website: 'Website',
+  app: 'Mobile App',
+  extension: 'Browser Extension',
+  webtool: 'Web Tool',
+  game: 'Game',
+}
+
  
