@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Code, Palette, Zap } from 'lucide-react'
+import { ArrowRight, Code, Palette } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Hero() {
@@ -47,17 +47,6 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="space-y-10 sm:space-y-12"
         >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-sm font-medium mt-2"
-          >
-            <Zap className="w-4 h-4 mr-2" />
-            Premium Web Development Agency
-          </motion.div>
-
           {/* Main Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
