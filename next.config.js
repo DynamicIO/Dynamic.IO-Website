@@ -76,6 +76,14 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          {
+            key: 'Link',
+            value: [
+              '<https://fonts.gstatic.com>; rel=preconnect; crossorigin',
+              '<https://fonts.googleapis.com>; rel=preconnect',
+              '<https://www.googletagmanager.com>; rel=preconnect',
+            ].join(', '),
+          },
         ],
       },
       {

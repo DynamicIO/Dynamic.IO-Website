@@ -1,16 +1,18 @@
 import React from 'react'
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Services from './components/Services'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import FloatingParticles from './components/FloatingParticles'
 import { JsonLd } from './components/JsonLd'
+
+const About = dynamic(() => import('./components/About'))
+const Projects = dynamic(() => import('./components/Projects'))
+const Services = dynamic(() => import('./components/Services'))
+const Contact = dynamic(() => import('./components/Contact'))
+const Footer = dynamic(() => import('./components/Footer'))
+const FloatingParticles = dynamic(() => import('./components/FloatingParticles'), { ssr: false })
 import { siteConfig, siteUrl } from '@/lib/seo'
 import { services } from '@/lib/services'
 import { blogPosts } from '@/lib/blog'

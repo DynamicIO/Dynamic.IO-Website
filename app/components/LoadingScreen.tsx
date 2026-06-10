@@ -16,8 +16,8 @@ import Image from 'next/image'
  */
 
 const SESSION_KEY = 'dyn-io-splash-shown'
-const MIN_DISPLAY_MS = 900 // minimum time the splash stays up
-const MAX_DISPLAY_MS = 2500 // hard ceiling so it never hangs
+const MIN_DISPLAY_MS = 2000 // minimum time the splash stays up
+const MAX_DISPLAY_MS = 2000 // hard ceiling so it never hangs
 
 export default function LoadingScreen() {
   const [mounted, setMounted] = useState(false)

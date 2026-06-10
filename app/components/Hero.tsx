@@ -41,29 +41,19 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-10 sm:space-y-12"
-        >
-          {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-white leading-tight"
-          >
+        <div className="space-y-10 sm:space-y-12 animate-fade-in">
+          {/* Main Heading — rendered immediately for LCP */}
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-white leading-tight">
             <span className="block">Code.</span>
             <span className="block text-primary-500">Design.</span>
             <span className="block">Dominate.</span>
-          </motion.h1>
+          </h1>
 
           {/* Subtitle — answer-first */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
             className="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed mb-4"
           >
             Dynamic.IO is a Miami-based{' '}
@@ -73,14 +63,7 @@ export default function Hero() {
             >
               web development company
             </Link>{' '}
-            building fast, SEO-optimized websites, mobile applications,{' '}
-            <Link
-              href="/services/3d-web-development-company"
-              className="text-primary-500 hover:underline"
-            >
-              3D web experiences
-            </Link>
-            , and providing senior{' '}
+            building digital experiences and providing senior{' '}
             <Link
               href="/services/technology-consulting-services"
               className="text-primary-500 hover:underline"
@@ -94,7 +77,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
             className="grid grid-cols-3 gap-8 gap-y-6 py-2 max-w-md mx-auto text-center"
           >
             <div>
@@ -115,7 +98,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <Link
@@ -166,7 +149,7 @@ export default function Hero() {
               <Palette size={48} />
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll Indicator */}

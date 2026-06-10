@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Linkedin, Mail, Heart, Github, Twitter } from 'lucide-react'
+import { Linkedin, Mail, Github, Twitter } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { services } from '@/lib/services'
@@ -295,24 +295,17 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-gray-800 py-6 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              © {currentYear} {siteConfig.legalName}. All rights reserved.
-            </p>
-
+          <div className="relative flex items-center justify-center">
             <div className="flex items-center gap-1 text-gray-400 text-sm">
-              <span>Made with</span>
-              <motion.span
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              >
-                <Heart className="w-4 h-4 text-red-500 fill-current" />
-              </motion.span>
-              <span>by</span>
+              <span>Powered by</span>
               <Link href="/" className="text-primary-500 hover:underline">
-                {siteConfig.name}
+                Dynamic.IO
               </Link>
             </div>
+
+            <p className="absolute right-0 text-gray-400 text-sm">
+              © {currentYear} {siteConfig.legalName}. All rights reserved.
+            </p>
           </div>
         </div>
       </div>
