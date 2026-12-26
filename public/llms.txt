@@ -5,6 +5,7 @@
 ## Pages
 - [Home](https://www.dynamicio.net/): who we are and what we build
 - [Services](https://www.dynamicio.net/services): custom software, mobile apps, SaaS, AI integration, brand & digital experience, cybersecurity consulting
+- [3D websites](https://www.dynamicio.net/services/3d-web-development-company): custom 3D websites, product configurators and WebGL development
 - [Process](https://www.dynamicio.net/process): discover, architect, build, launch & evolve
 - [Studio](https://www.dynamicio.net/studio): about the team and where we work
 - [Contact](https://www.dynamicio.net/contact): start a project — info@dynamicio.net
