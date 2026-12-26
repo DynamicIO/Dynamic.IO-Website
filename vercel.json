@@ -39,16 +39,6 @@
       "permanent": true
     },
     {
-      "source": "/services/web-development-company",
-      "destination": "/services#custom-software",
-      "permanent": true
-    },
-    {
-      "source": "/services/mobile-application-company",
-      "destination": "/services#mobile-apps",
-      "permanent": true
-    },
-    {
       "source": "/services/technology-consulting-services",
       "destination": "/services#custom-software",
       "permanent": true
@@ -56,16 +46,6 @@
     {
       "source": "/services/website-performance-optimization",
       "destination": "/services#custom-software",
-      "permanent": true
-    },
-    {
-      "source": "/services/web-security-implementation",
-      "destination": "/services#cybersecurity",
-      "permanent": true
-    },
-    {
-      "source": "/services/ui-ux-design-services",
-      "destination": "/services#brand",
       "permanent": true
     },
     {
@@ -134,7 +114,17 @@
       "permanent": true
     },
     {
-      "source": "/locations/:path*",
+      "source": "/locations/usa",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/locations/europe",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/locations/middle-east",
       "destination": "/studio",
       "permanent": true
     },
@@ -166,6 +156,36 @@
     {
       "source": "/articles",
       "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development-company",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-application-company",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-security-implementation",
+      "destination": "/services#cybersecurity",
+      "permanent": true
+    },
+    {
+      "source": "/services/ui-ux-design-services",
+      "destination": "/services#brand",
+      "permanent": true
+    },
+    {
+      "source": "/locations/miami",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/locations/new-york-city",
+      "destination": "/studio",
       "permanent": true
     },
     {
@@ -342,11 +362,20 @@
       ]
     },
     {
-      "source": "/assets/(fonts|vendor|img)/(.*)",
+      "source": "/assets/(fonts|vendor)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=604800"
+          "value": "public, max-age=31536000"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
         }
       ]
     },

@@ -6,6 +6,7 @@
      contact   a paper plane
      blog      a fan of pages
      product   a wristwatch that opens, recolours and becomes its blueprint, for the 3D page
+     web, mobile, design, secure, miami, newyork   one object each, for the service and city pages
      lock      the padlock from Services, for the privacy page
    Each builder gets a kit from scene.js and returns { pitch, reach, update(s) } (reach = half its width), where s = { t, idx, kick, intro, still }.
    idx is the scroll position counted in sections: 0 = hero centred, 1 = second section, 1.5 = halfway to the third. */
@@ -32,9 +33,10 @@ window.DIO_MODELS = (kit) => {
     g.translate(0, 0, -(d / 2 - b)); polish(g, d / 2 - b, b); return g;
   }
   function slab(w, h, d, r, b = Math.min(0.04, d * 0.3)) {
-    const x = w / 2, y = h / 2, s = new T.Shape();
-    s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
-    s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+    /* corner points are listed once each: a doubled point leaves a notch in the bevel */
+    const x = w / 2 - r, y = h / 2 - r, o = [], add4 = (cx, cy, a) => { for (let i = 0; i <= CS; i++) { const q = a + (i / CS) * Math.PI / 2, v = new T.Vector2(cx + Math.cos(q) * r, cy + Math.sin(q) * r); if (!o.length || o[o.length - 1].distanceTo(v) > 1e-4) o.push(v); } };
+    add4(x, -y, -Math.PI / 2); add4(x, y, 0); add4(-x, y, Math.PI / 2); add4(-x, -y, Math.PI); if (o[0].distanceTo(o[o.length - 1]) < 1e-4) o.pop();
+    const s = new T.Shape(o);
     return solid(s, d, b);
   }
   const add = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
@@ -295,7 +297,7 @@ window.DIO_MODELS = (kit) => {
     const hh = hand(0.1, 0.56, 0.12, steel, 0), mh = hand(0.075, 0.86, 0.14, steel, 0.045), sh = hand(0.028, 0.92, 0.26, accent, 0.09); part(hands, disc(0.075, 0.16, 0.02), accent, 0, 0, 0.05);
     hh.rotation.z = -(10 + 9 / 60) / 12 * Math.PI * 2; mh.rotation.z = -(9 / 60) * Math.PI * 2;                /* nine past ten, as watches are always shown */
     const bezel = layer(0.33, 1.4); part(bezel, ring(1.17, 1.43, 0.15, 0.06), trim); const stud = disc(0.03, 0.05, 0.012); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; part(bezel, stud, steel, Math.sin(a) * 1.3, Math.cos(a) * 1.3, 0.07); };
-    const top = layer(0.35, 1.95), glass = add(top, disc(1.14, 0.07, 0.03), new T.MeshPhysicalMaterial({ color: 0xdcecff, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.14, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02 }));
+    const top = layer(0.35, 1.95), glass = add(top, disc(1.14, 0.07, 0.03), new T.MeshPhysicalMaterial({ color: 0xdcecff, metalness: 0, roughness: 0.06, transparent: true, opacity: 0.05, depthWrite: false, envMapIntensity: 0.8 }));
     part(top, ring(1.115, 1.165, 0.09, 0.02), steel); glass.renderOrder = 2;
     const layers = [back, works, body, dial, hands, bezel, top];
 
@@ -320,6 +322,74 @@ window.DIO_MODELS = (kit) => {
       w.rotation.set(at(Pit, idx), at(Yaw, idx) + Math.sin(t * 0.3) * 0.08 + (1 - intro) * 1.6, 0);
     } };
   };
+
+  /* ================= service and city pages: one object each ================= */
+
+  /* web development: a browser window whose page lifts off in layers */
+  function browser() {
+    const g = new T.Group(), W = 3.9, H = 2.7;
+    add(g, slab(W, H, 0.2, 0.2, 0.06), graphite); add(g, slab(W - 0.14, H - 0.52, 0.05, 0.1, 0.015), ink, 0, -0.19, 0.1);
+    [silver, silver, blue].forEach((m, i) => add(g, new T.CylinderGeometry(0.055, 0.055, 0.05, 28).rotateX(Math.PI / 2), m, -W / 2 + 0.24 + i * 0.17, H / 2 - 0.21, 0.11));
+    add(g, slab(2.1, 0.16, 0.05, 0.07, 0.015), silver, 0.25, H / 2 - 0.21, 0.11);
+    const parts = [
+      [slab(1.55, 0.26, 0.09, 0.07), silver, -0.92, 0.55, 0.26], [slab(1.25, 0.12, 0.07, 0.05), graphite, -1.07, 0.24, 0.22], [slab(0.62, 0.24, 0.1, 0.08), blue, -1.38, -0.07, 0.32],
+      [slab(1.5, 1.05, 0.1, 0.12), blue, 0.98, 0.18, 0.36],
+      [slab(1.08, 0.62, 0.09, 0.1), silver, -1.2, -0.86, 0.24], [slab(1.08, 0.62, 0.09, 0.1), graphite, 0, -0.86, 0.24], [slab(1.08, 0.62, 0.09, 0.1), silver, 1.2, -0.86, 0.24]
+    ].map(([geo, mat, x, y, z]) => [add(g, geo, mat, x, y, z), z]);
+    return { g, pitch: 0.08, turn: 0.1, reach: 2.1, update({ t, open }) { parts.forEach(([m, z], i) => (m.position.z = z + open * (0.35 + (i % 4) * 0.22) + Math.sin(t * 0.8 + i * 1.1) * 0.015)); } };
+  }
+
+  /* design: the parts of an interface, floating in register over their layout grid */
+  function kitOfParts() {
+    const g = new T.Group(), sheet = add(g, slab(3.3, 3.3, 0.07, 0.2, 0.02), ink), bar = slab(3.3, 0.012, 0.012, 0.005, 0.002), post = slab(0.012, 3.3, 0.012, 0.005, 0.002);
+    for (let i = 1; i < 6; i++) { add(g, bar, graphite, 0, -1.65 + i * 0.55, 0.045); add(g, post, graphite, -1.65 + i * 0.55, 0, 0.045); }
+    const knob = new T.Group(); add(knob, slab(1.02, 0.5, 0.14, 0.24, 0.04), blue); const dot = add(knob, new T.SphereGeometry(0.19, 40, 28), silver, 0.24, 0, 0.1);
+    const parts = [[knob, -0.96, 1.05, 0.3], [add(g, slab(1.4, 0.9, 0.12, 0.16), silver), 0.72, 0.95, 0.24], [add(g, new T.TorusGeometry(0.44, 0.1, touch ? 18 : 30, touch ? 56 : 96), blue), 0.98, -0.42, 0.42],
+      [add(g, slab(1.7, 0.26, 0.1, 0.11), graphite), -0.62, 0.12, 0.26], [add(g, slab(1.7, 0.26, 0.1, 0.11), silver), -0.62, -0.32, 0.34], [add(g, slab(1.05, 0.4, 0.14, 0.18, 0.045), blue), -0.94, -1.08, 0.46], [add(g, slab(0.62, 0.62, 0.12, 0.14), graphite), 0.32, -1.16, 0.28]];
+    g.add(knob); sheet.position.z = 0;
+    return { g, pitch: 0.1, turn: -0.15, reach: 1.9, update({ t, open }) { dot.position.x = Math.sin(t * 0.6) > 0 ? mix(dot.position.x, 0.24, 0.12) : mix(dot.position.x, -0.24, 0.12); parts.forEach(([m, x, y, z], i) => m.position.set(x * (1 + open * 0.18), y * (1 + open * 0.18), z + open * (0.35 + (i % 3) * 0.32) + Math.sin(t * 0.7 + i * 1.3) * 0.02)); } };
+  }
+
+  /* cities: blocks that rise as you arrive. New York is a dense grid with setbacks; Miami is rounded towers on the water */
+  function city(ny) {
+    const g = new T.Group(), rnd = (i) => { const v = Math.sin(i * 127.1 + (ny ? 3.3 : 71.7)) * 43758.5453; return v - Math.floor(v); }, b0 = -1.35, list = [];
+    add(g, slab(3.9, 3.9, 0.16, 0.3, 0.04).rotateX(-Math.PI / 2), graphite, 0, b0 - 0.1, 0);
+    const lit = phys({ color: 0x2486ff, roughness: 0.2, metalness: 0, emissive: 0x2b8cff, emissiveIntensity: 0.35, clearcoat: 1 }), mats = [silver, graphite, lit];
+    const box = slab(1, 1, 1, 0.1, 0.035).translate(0, 0.5, 0), tube = new T.LatheGeometry([[0.0001, 0], [0.5, 0], [0.5, 0.95], [0.47, 0.985], [0.42, 1], [0.0001, 1]].map(([x, y]) => new T.Vector2(x, y)), touch ? 40 : 72);
+    if (ny) {
+      for (let x = 0; x < 6; x++) for (let z = 0; z < 6; z++) {
+        if ((x === 2 || x === 3) && z === 4) continue;                                       /* the park */
+        const i = x * 6 + z, d = Math.hypot(x - 2.5, z - 2) / 3.6, h = 0.45 + (1 - d) * 1.5 * (0.45 + rnd(i)) , m = i % 7 === 3 ? 2 : i % 3 === 0 ? 1 : 0, px = (x - 2.5) * 0.6, pz = (z - 2.5) * 0.6;
+        list.push([0, m, px, pz, 0.46, h, 0]); if (h > 1.05) { list.push([0, m, px, pz, 0.32, h * 0.28, h]); if (h > 1.5) list.push([0, m, px, pz, 0.18, h * 0.2, h * 1.28]); }
+      }
+      list.push([0, 0, -0.3, -0.3, 0.5, 1.9, 0], [0, 0, -0.3, -0.3, 0.36, 0.5, 1.9], [0, 0, -0.3, -0.3, 0.2, 0.34, 2.4], [1, 2, -0.3, -0.3, 0.045, 0.6, 2.74]);
+      add(g, slab(1.06, 0.46, 0.05, 0.08, 0.015).rotateX(-Math.PI / 2), blue, 0, b0, 0.9);
+    } else {
+      const water = add(g, slab(1.35, 3.7, 0.08, 0.24, 0.025).rotateX(-Math.PI / 2), blue, 1.22, b0 + 0.01, 0); water.renderOrder = 0;
+      [[-1.5, -1.3, 1.5], [-0.9, -1.4, 2.1], [-0.25, -1.25, 1.25], [-1.45, -0.6, 2.5], [-0.75, -0.65, 1.5], [-0.05, -0.45, 1.9], [-1.5, 0.15, 1.2], [-0.8, 0.1, 2.9], [-0.1, 0.35, 1.05], [-1.4, 0.85, 1.8], [-0.7, 0.9, 1.1], [-0.05, 1.1, 1.55], [-1.35, 1.5, 0.9], [-0.55, 1.55, 0.7]].forEach(([x, z, h], i) => {
+        const round = i % 3 !== 1, w = 0.46 + rnd(i) * 0.1; list.push([round ? 1 : 0, i % 5 === 3 ? 2 : i % 4 === 2 ? 1 : 0, x, z, w, h, 0]);
+        if (h > 1.4) for (let k = 1; k * 0.36 < h - 0.12; k++) list.push([round ? 1 : 0, 1, x, z, w * 1.07, 0.03, k * 0.36]);       /* balcony lines */
+      });
+      [[0.78, -1.3], [0.62, -0.1], [0.7, 0.75], [0.6, 1.6]].forEach(([x, z]) => list.push([1, 0, x, z, 0.12, 0.1, 0]));
+      const sail = (s) => { const q = new T.Shape(); q.moveTo(0, 0); q.lineTo(0.3 * s, 0); q.lineTo(0, 0.62 * s); q.closePath(); return solid(q, 0.03, 0.008); }; [[1.35, -0.7, 1], [1.55, 0.7, 0.75]].forEach(([x, z, s]) => add(g, sail(s), silver, x, b0 + 0.09, z));
+    }
+    const sets = []; for (const k of [0, 1]) for (const m of [0, 1, 2]) { const L = list.filter((q) => q[0] === k && q[1] === m); if (L.length) sets.push([many(g, k ? tube : box, mats[m], L.length), L]); }
+    return { g, pitch: 0.42, turn: ny ? -0.5 : 0.35, reach: 2.85, update({ t, open, rise }) {
+      for (const [m, L] of sets) { L.forEach(([, , x, z, w, h, y], i) => { const late = clamp(rise * 1.7 - (Math.abs(x) + Math.abs(z)) * 0.2), q = smooth(late); put(m, i, x * (1 + open * 0.14), b0 + y * q * (1 + open * 0.12), z * (1 + open * 0.14), [w, Math.max(0.001, h * q * (1 + open * 0.12)), w]); }); m.instanceMatrix.needsUpdate = true; }
+      lit.emissiveIntensity = 0.35 + Math.sin(t * 0.9) * 0.12;
+    } };
+  }
+
+  /*  open/closed per section; the object keeps turning a little further with every one */
+  const solo = (make, opens, swing = 0.5) => () => { const it = make(); group.add(it.g); return { pitch: 0.04, reach: it.reach || 2, update({ t, idx, kick, intro }) {
+    it.update({ t, open: smooth(at(opens, idx)) + kick * 0.4 + (1 - intro) * 0.8, rise: intro }); it.g.rotation.set(it.pitch, it.turn + Math.sin(idx * 1.25) * swing + Math.sin(t * 0.32) * 0.07 + (1 - intro) * 1.4, 0);
+  } }; };
+  M.web = solo(browser, [0, 1, 0.1, 0.8, 0, 0.3, 0]);
+  M.mobile = solo(phone, [0, 1, 0.1, 0.9, 0.2, 0, 0]);
+  M.design = solo(kitOfParts, [0, 1, 0.2, 0.8, 0, 0.3, 0]);
+  M.secure = solo(padlock, [0, 0.9, 0, 0.7, 0, 0, 0], 0.35);
+  M.miami = solo(() => city(false), [0, 0.5, 0, 0.6, 0, 0, 0], 0.7);
+  M.newyork = solo(() => city(true), [0, 0.5, 0, 0.6, 0, 0, 0], 0.7);
 
   return M;
 };
