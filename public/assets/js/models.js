@@ -5,6 +5,7 @@
      studio    100+ tiles: a globe, a field, two skylines (New York and Miami), then the logo
      contact   a paper plane
      blog      a fan of pages
+     product   a wristwatch that opens, recolours and becomes its blueprint, for the 3D page
      lock      the padlock from Services, for the privacy page
    Each builder gets a kit from scene.js and returns { pitch, reach, update(s) } (reach = half its width), where s = { t, idx, kick, intro, still }.
    idx is the scroll position counted in sections: 0 = hero centred, 1 = second section, 1.5 = halfway to the third. */
@@ -250,6 +251,73 @@ window.DIO_MODELS = (kit) => {
     return { pitch: 0.14, reach: 1.95, update({ t, idx, kick, intro }) {
       const spread = (0.11 + Math.sin(t * 0.4) * 0.008 + kick * 0.08 + at([0.03, 0, 0.05], idx)) * intro;
       sheets.forEach((p, i) => { const k = i - (n - 1) / 2; p.position.set(-k * 0.05, -1.55, (i - n / 2) * 0.13); p.rotation.set(0, 0, -k * spread + 0.02); });
+    } };
+  };
+
+  /*                    hero uses configurator build phones team faq cta
+     a wristwatch, modelled in code: it opens into its parts, changes finish, turns into its own blueprint, then goes back together */
+  M.product = () => {
+    const seg = touch ? 72 : 144, arc = touch ? 5 : 9, w = new T.Group(); group.add(w);
+    /* every shape carries its own drawing: clean outlines for the blueprint view */
+    const drawing = (loops) => { const o = []; for (const l of loops) l.forEach((a, i) => { const b = l[(i + 1) % l.length]; o.push(...a, ...b); }); return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(o, 3)); };
+    const circle = (r, z) => Array.from({ length: 96 }, (_, i) => [Math.cos(i / 48 * Math.PI) * r, Math.sin(i / 48 * Math.PI) * r, z]);
+    const inked = (geo, loops) => { geo.userData.lines = drawing(loops); return geo; };
+    const move = (geo, f, ...v) => { geo[f](...v); geo.userData.lines[f](...v); return geo; };
+    const plateOf = (wd, h, d, r, b) => { const p = []; [[wd / 2 - r, h / 2 - r, 0], [r - wd / 2, h / 2 - r, 90], [r - wd / 2, r - h / 2, 180], [wd / 2 - r, r - h / 2, 270]].forEach(([x, y, a]) => { for (let i = 0; i <= 5; i++) { const q = (a + i * 18) * Math.PI / 180; p.push([x + Math.cos(q) * r, y + Math.sin(q) * r]); } }); return inked(slab(wd, h, d, r, b), [p.map(([x, y]) => [x, y, d / 2]), p.map(([x, y]) => [x, y, -d / 2])]); };
+    const lathe = (p) => new T.LatheGeometry(p.map(([x, y]) => new T.Vector2(x, y)), seg).rotateX(Math.PI / 2);
+    const ring = (ri, ro, h, r) => { const p = []; [[ro - r, -h / 2 + r, -90], [ro - r, h / 2 - r, 0], [ri + r, h / 2 - r, 90], [ri + r, -h / 2 + r, 180]].forEach(([x, y, a]) => { for (let i = 0; i <= arc; i++) { const q = (a + (90 * i) / arc) * Math.PI / 180; p.push([x + Math.cos(q) * r, y + Math.sin(q) * r]); } }); p.push(p[0]); return inked(lathe(p), [circle(ro, h / 2), circle(ro, -h / 2), circle(ri, h / 2), circle(ri, -h / 2)]); };
+    const disc = (ro, h, r) => { const p = [[0.0001, -h / 2]]; [[-h / 2 + r, -90], [h / 2 - r, 0]].forEach(([y, a]) => { for (let i = 0; i <= arc; i++) { const q = (a + (90 * i) / arc) * Math.PI / 180; p.push([ro - r + Math.cos(q) * r, y + Math.sin(q) * r]); } }); p.push([0.0001, h / 2]); return inked(lathe(p), [circle(ro, h / 2), circle(ro, -h / 2)]); };
+    function gear(r, teeth, d) {
+      const s = new T.Shape(), n = teeth * 4;
+      const rim = []; for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, q = i % 4 < 2 ? r : r * 0.87; rim.push([Math.cos(a) * q, Math.sin(a) * q, d / 2]); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } s.closePath();
+      for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2, h = new T.Path(); h.absarc(Math.cos(a) * r * 0.52, Math.sin(a) * r * 0.52, r * 0.17, 0, Math.PI * 2, true); s.holes.push(h); }
+      return inked(solid(s, d, 0.012), [rim]);
+    }
+    /* each finish is its own copy, so this page can recolour it */
+    const metal = silver.clone(), trim = blue.clone(), strap = graphite.clone(), face = ink.clone(), steel = silver.clone(), accent = blue.clone(), plate = graphite.clone();
+    const mats = [metal, trim, strap, face, steel, accent, plate], own = mats.map((m) => ({ c: m.color.clone(), m: m.metalness, r: m.roughness })), draft = new T.Color(0x0d1620);
+    const line = new T.LineBasicMaterial({ color: 0x4a9dff, transparent: true, opacity: 0, depthWrite: false }), wires = [];
+    const part = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = add(parent, geo, mat, x, y, z); const l = new T.LineSegments(geo.userData.lines, line); m.add(l); wires.push(l); return m; };
+    const layer = (z, out) => { const g = new T.Group(); g.userData = { z, out }; w.add(g); return g; };
+
+    const back = layer(-0.3, -1.75); part(back, disc(1.16, 0.1, 0.035), metal);
+    const works = layer(-0.12, -0.95); part(works, disc(1.08, 0.08, 0.02), plate);
+    const cogs = [[0.5, 22, -0.36, 0.3, 1], [0.36, 16, 0.44, 0.46, -22 / 16], [0.42, 18, 0.36, -0.42, 22 / 18], [0.26, 12, -0.42, -0.5, -22 / 12]].map(([r, n, x, y, v], i) => { const m = part(works, gear(r, n, 0.08), i % 2 ? steel : accent, x, y, 0.09); m.userData.v = v; return m; });
+    const body = layer(0, 0); part(body, ring(1.18, 1.5, 0.56, 0.12), metal); 
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const l = part(body, plateOf(0.26, 0.8, 0.4, 0.075, 0.035), metal, sx * 0.76, sy * 1.42, -0.1); l.rotation.x = sy * 0.3; }
+    const crown = part(body, move(ring(0.02, 0.17, 0.24, 0.04), 'rotateY', Math.PI / 2), trim, 1.67, 0, 0); part(body, move(disc(0.09, 0.2, 0.02), 'rotateY', Math.PI / 2), metal, 1.52, 0, 0);
+    const dial = layer(0.1, 0.45); part(dial, disc(1.17, 0.06, 0.015), face);
+    const tick = plateOf(0.07, 0.24, 0.05, 0.02, 0.012), tick2 = plateOf(0.11, 0.3, 0.06, 0.03, 0.014);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, m = part(dial, i % 3 ? tick : tick2, i ? steel : accent, Math.sin(a) * 0.95, Math.cos(a) * 0.95, 0.05); m.rotation.z = -a; }
+    part(dial, ring(0.2, 0.235, 0.03, 0.01), steel, 0, -0.45, 0.035); const small = part(dial, move(plateOf(0.03, 0.16, 0.02, 0.012, 0.006), 'translate', 0, 0.06, 0), accent, 0, -0.45, 0.045);
+    if (!touch) { const dash = plateOf(0.018, 0.07, 0.02, 0.006, 0.004); for (let i = 0; i < 60; i++) if (i % 5) { const a = (i / 60) * Math.PI * 2, m = part(dial, dash, steel, Math.sin(a) * 1.04, Math.cos(a) * 1.04, 0.035); m.rotation.z = -a; } }
+    const hands = layer(0.2, 0.95), hand = (wd, len, tail, mat, z) => part(hands, move(plateOf(wd, len + tail, 0.035, wd * 0.36, 0.008), 'translate', 0, (len - tail) / 2, 0), mat, 0, 0, z);
+    const hh = hand(0.1, 0.56, 0.12, steel, 0), mh = hand(0.075, 0.86, 0.14, steel, 0.045), sh = hand(0.028, 0.92, 0.26, accent, 0.09); part(hands, disc(0.075, 0.16, 0.02), accent, 0, 0, 0.05);
+    hh.rotation.z = -(10 + 9 / 60) / 12 * Math.PI * 2; mh.rotation.z = -(9 / 60) * Math.PI * 2;                /* nine past ten, as watches are always shown */
+    const bezel = layer(0.33, 1.4); part(bezel, ring(1.17, 1.43, 0.15, 0.06), trim); const stud = disc(0.03, 0.05, 0.012); for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; part(bezel, stud, steel, Math.sin(a) * 1.3, Math.cos(a) * 1.3, 0.07); };
+    const top = layer(0.35, 1.95), glass = add(top, disc(1.14, 0.07, 0.03), new T.MeshPhysicalMaterial({ color: 0xdcecff, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.14, depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02 }));
+    part(top, ring(1.115, 1.165, 0.09, 0.02), steel); glass.renderOrder = 2;
+    const layers = [back, works, body, dial, hands, bezel, top];
+
+    /* bracelet: links that wrap around a wrist, or lie flat while the watch is open */
+    const L = 7, wide = plateOf(0.62, 0.3, 0.2, 0.07, 0.035), slim = plateOf(0.27, 0.3, 0.17, 0.06, 0.03), links = [];
+    for (const s of [1, -1]) for (let i = 0; i < L; i++) { const g = new T.Group(); w.add(g); part(g, wide, i % 2 ? metal : strap); part(g, slim, strap, -0.46); part(g, slim, strap, 0.46); links.push({ g, s, i }); }
+
+    /*            hero uses  conf build phone team faq  cta */
+    const Open = [0,   1,    0,   0.16, 0,    0.1, 0,   0], Wire = [0, 0, 0, 1, 0, 0, 0, 0], Yaw = [-0.12, -0.72, 0.3, -0.35, 0.3, -0.3, 0.2, -0.12], Pit = [0.02, 0.3, 0.02, 0.22, 0.05, 0.16, 0.1, 0.02];
+    const skins = [[0xf3f5f8, 0x2486ff, 0x8a95a3], [0x2486ff, 0xf3f5f8, 0x1d5fb8], [0x3b434e, 0xf3f5f8, 0x23282f]].map((s) => s.map((c) => new T.Color(c))), mixc = new T.Color();
+    return { pitch: 0.1, reach: 2, update({ t, idx, kick, intro }) {
+      const open = smooth(at(Open, idx)) * 1 + kick * 0.12 + (1 - intro) * 1.3, wire = smooth(at(Wire, idx) * 1.4 - 0.2);
+      layers.forEach((g) => (g.position.z = g.userData.z + g.userData.out * open * 0.92));
+      cogs.forEach((m) => (m.rotation.z = (t * 0.35 + idx * 1.6) * m.userData.v)); sh.rotation.z = -t * 0.105; small.rotation.z = -t * 0.4; crown.rotation.x = idx * 2;
+      const bend = 1 - clamp(open) * 0.55, st = 0.29;
+      for (const s of [1, -1]) { let y = 1.3, z = -0.05, a = 0.2; for (const l of links) { if (l.s !== s) continue; a += 0.235 * bend; y += Math.cos(a) * st; z -= Math.sin(a) * st; l.g.position.set(0, y * s, z); l.g.rotation.x = -a * s; } }
+      /* finishes: silver → brand blue → graphite across the configurator section, then back */
+      const f = clamp((idx - 1.45) / 1.1) * 2.999, k = Math.min(2, Math.floor(f)), n = Math.min(2, k + 1), m = smooth((f - k) * 2.2 - 1.2), home = smooth((idx - 2.75) * 3);
+      [metal, trim, strap].forEach((mat, i) => { mixc.copy(skins[k][i]).lerp(skins[n][i], k === n ? 0 : m).lerp(own[i].c, home); mat.color.copy(mixc); });
+      mats.forEach((mat, i) => { if (i > 2) mat.color.copy(own[i].c); if (wire > 0) mat.color.lerp(draft, wire); mat.metalness = mix(own[i].m, 0.2, wire); });
+      line.opacity = wire * 0.9; wires.forEach((l) => (l.visible = wire > 0.01));
+      w.rotation.set(at(Pit, idx), at(Yaw, idx) + Math.sin(t * 0.3) * 0.08 + (1 - intro) * 1.6, 0);
     } };
   };
 

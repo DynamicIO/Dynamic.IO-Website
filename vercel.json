@@ -49,11 +49,6 @@
       "permanent": true
     },
     {
-      "source": "/services/3d-web-development-company",
-      "destination": "/services#brand",
-      "permanent": true
-    },
-    {
       "source": "/services/technology-consulting-services",
       "destination": "/services#custom-software",
       "permanent": true
@@ -95,16 +90,11 @@
     },
     {
       "source": "/services/3d-development",
-      "destination": "/services#brand",
+      "destination": "/services/3d-web-development-company",
       "permanent": true
     },
     {
       "source": "/services/consulting",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/services/:path+",
       "destination": "/services",
       "permanent": true
     },
@@ -130,7 +120,7 @@
     },
     {
       "source": "/3d-development",
-      "destination": "/services#brand",
+      "destination": "/services/3d-web-development-company",
       "permanent": true
     },
     {
@@ -239,6 +229,11 @@
       "permanent": true
     },
     {
+      "source": "/services/3d-web-development-company.html",
+      "destination": "/services/3d-web-development-company",
+      "permanent": true
+    },
+    {
       "source": "/studio.html",
       "destination": "/studio",
       "permanent": true
@@ -289,6 +284,10 @@
     {
       "source": "/services",
       "destination": "/services.html"
+    },
+    {
+      "source": "/services/3d-web-development-company",
+      "destination": "/services/3d-web-development-company.html"
     },
     {
       "source": "/studio",
