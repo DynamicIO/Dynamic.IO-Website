@@ -110,9 +110,8 @@
 
     /* statement: words light up as you scroll through it */
     $$('.statement').forEach((el) => {
-      el.setAttribute('aria-label', el.textContent.trim());
-      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-      G.fromTo($$('.w', el), { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 } });
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+      G.fromTo($$('.w', el), { opacity: 0.4 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: 0.5 } });
     });
 
     /* count-up */

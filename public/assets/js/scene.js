@@ -13,9 +13,16 @@
 
    Picture: physically based materials lit by a studio environment, 4x multisampled HDR render,
    soft bloom on highlights, then a finishing pass (grain, vignette, speed-dependent colour fringe, layer fade). */
-(function () {
+(async function () {
   const host = document.querySelector('.stage');
-  const told0 = () => dispatchEvent(new Event('dio:scene'));
+  const told0 = () => dispatchEvent(new Event('dio:scene')), here = document.currentScript;
+  /* no graphics chip (or no WebGL): a picture of the same object, at the top of the page. Live 3D would only slow these devices down. */
+  let flat = true;
+  try { const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (gl) { const info = gl.getExtension('WEBGL_debug_renderer_info'); flat = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { /* stays flat */ }
+  if (flat && host) {
+    const img = new Image(), size = innerWidth <= 760 ? 'm' : 'd';
+    img.alt = ''; img.src = new URL(`../img/3d/${host.dataset.scene || 'logo'}-${size}.webp`, here.src).href; host.classList.add('flat'); host.appendChild(img); told0(); return;
+  }
   if (!host || !window.THREE) { told0(); return; }
   const T = window.THREE;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,8 +35,14 @@
   try { renderer = new T.WebGLRenderer({ antialias: touch, alpha: false, stencil: false, powerPreference: 'high-performance' }); }
   catch (e) { told0(); return; }
   if (!renderer.capabilities.isWebGL2) { renderer.dispose(); told0(); return; }
+  /* a graphics chip that turns out not to keep up: the object holds still and updates when scrolling stops,
+     so the page itself always stays quick. Everyone else gets full quality. */
+  let weak = false;
+  const calm = () => weak || reduce.matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
+  renderer.setSize(host.clientWidth, host.clientHeight, false);
+  const breathe = () => new Promise((go) => setTimeout(go));   /* start-up runs in short steps, so taps and scrolling are never held up */
   renderer.setClearColor(BG, 1);
   renderer.toneMapping = T.NeutralToneMapping;   /* keeps the brand blue true; ACES would shift it */
   renderer.toneMappingExposure = 1.0;
@@ -49,6 +62,7 @@
     pm.dispose();
     scene.environmentIntensity = 0.85;
   }
+  await breathe();
   const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(-4, 6, 6); scene.add(key);
   const rim = new T.PointLight(0x2b8cff, 70, 24, 2); rim.position.set(3.5, -2, -3); scene.add(rim);
   const back = new T.DirectionalLight(0xd8e4ff, 1.6); back.position.set(2, 3, -6); scene.add(back);
@@ -120,6 +134,7 @@
   const inFacet = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < ((p[j][0] - p[i][0]) * (y - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
   const model = kind !== 'logo' && window.DIO_MODELS ? window.DIO_MODELS({ T, group, touch, polish, facets, inFacet })[kind]() : null;
 
+  await breathe();
   /* ---------- floor: an anti-aliased blueprint grid that fades into the distance ---------- */
   const gridMat = new T.ShaderMaterial({
     transparent: true, depthWrite: false, fog: false,
@@ -159,7 +174,10 @@
   composer = new T.EffectComposer(renderer, rt);
   composer.setPixelRatio(dpr);
   composer.addPass(new T.RenderPass(scene, camera));
-  const bloom = new T.UnrealBloomPass(new T.Vector2(1, 1), 0.32, 0.55, 0.82);
+  /* the other pages' objects have large flat metal faces that can mirror a studio light head-on: cap those highlights so they shine without flaring */
+  if (model) composer.addPass(new T.ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb; float m = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(m > .7 ? c * (.7 + .5 * (1. - exp(-(m - .7) * .9))) / m : c, 1.); }' }));
+  const bloom = new T.UnrealBloomPass(new T.Vector2(1, 1), model ? 0.2 : 0.32, model ? 0.4 : 0.55, 0.82);
   composer.addPass(bloom);
   composer.addPass(new T.OutputPass());
   finish = new T.ShaderPass({
@@ -186,7 +204,7 @@
   const DEF = { x: 0, y: 0, s: 0.9, ex: 0, o: 1, g: 0, yaw: 0, idx: 0 };
   const parse = (str) => { const o = { ...DEF }; (str || '').trim().split(/\s+/).forEach((kv) => { const [k, v] = kv.split(':'); if (k in o) o[k] = parseFloat(v); }); return o; };
   const sections = [...document.querySelectorAll('[data-pose]')];
-  let anchors = [], poses = [];
+  let anchors = [], exits = [], poses = [];
   function measure() {
     const vh = host.clientHeight || innerHeight;
     poses = sections.map((el) => parse(small.matches && el.dataset.poseM ? el.dataset.poseM : el.dataset.pose));
@@ -198,6 +216,8 @@
       if (i === 0) return 0;
       return Math.max(0, top + Math.min(r.height, vh) * 0.5 - vh * 0.5); /* scroll position where the section sits centred */
     });
+    /* a section taller than the window keeps its pose until its last line has come into view */
+    exits = sections.map((el, i) => { if (small.matches || !model || i === sections.length - 1) return anchors[i]; const r = el.getBoundingClientRect(); return Math.max(anchors[i], Math.min(anchors[i + 1] - vh * 0.6, r.bottom + scrollY - vh)); });
   }
   /* desktop logo: whole turns over the page, so it faces the visitor again at the last section */
   const turn = () => { const end = anchors[anchors.length - 1]; return end > 0 ? (Math.PI * 2 * Math.max(1, Math.round((end * 0.0009) / (Math.PI * 2)))) / end : 0; };
@@ -208,12 +228,14 @@
     let i = 0;
     while (i < anchors.length - 1 && anchors[i + 1] <= y) i++;
     const a = poses[i], b = poses[Math.min(i + 1, poses.length - 1)];
-    const span = (anchors[i + 1] ?? anchors[i] + 1) - anchors[i];
-    let t = span > 0 ? (y - anchors[i]) / span : 0;
+    const from = small.matches ? anchors[i] : exits[i], span = (anchors[i + 1] ?? from + 1) - from;
+    let t = span > 0 ? (y - from) / span : 0;
     t = smoother(Math.min(1, Math.max(0, (t - 0.12) / 0.76))); /* hold each pose briefly, then glide */
     for (const k of KEYS) goal[k] = a[k] + (b[k] - a[k]) * t;
+    /* desktop: crossing from one side to the other, it dims so the text it passes stays readable */
+    if (model && !small.matches && a.x * b.x < 0) goal.o *= 1 - 0.7 * Math.sin(Math.PI * t);
     /* phones: the object steps back while a section's text passes over it, then returns with the next one */
-    if (model && small.matches && b !== a) { const r = (y - anchors[i]) / span; goal.o *= 1 - 0.72 * smoother(Math.min(1, Math.max(0, (r - 0.05) / 0.22))) * (1 - smoother(Math.min(1, Math.max(0, (r - 0.72) / 0.22)))); }
+    if (model && small.matches && b !== a) { const r = (y - from) / span; goal.o *= 1 - 0.72 * smoother(Math.min(1, Math.max(0, (r - 0.05) / 0.22))) * (1 - smoother(Math.min(1, Math.max(0, (r - 0.72) / 0.22)))); }
   }
 
   let lw = 0, lh = 0;
@@ -221,7 +243,7 @@
     const w = host.clientWidth, h = host.clientHeight;
     if (touch && w === lw && Math.abs(h - lh) < 160) return; /* Safari's toolbar moving: leave the canvas alone */
     lw = w; lh = h;
-    renderer.setSize(w, h, false);
+    if (renderer.domElement.width !== Math.floor(w * renderer.getPixelRatio()) || renderer.domElement.height !== Math.floor(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     if (composer) { composer.setSize(w, h); finish.uniforms.uRes.value.set(w * dpr, h * dpr); }
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
@@ -231,6 +253,8 @@
   small.addEventListener('change', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   layout(); measure(); poseAt(scrollY);
+  try { await renderer.compileAsync(scene, camera); } catch (e) { /* compiled on first draw instead */ }
+  poseAt(scrollY);
   const cur = { ...goal };
 
   /* ---------- input ---------- */
@@ -245,9 +269,17 @@
   addEventListener('dio:ready', () => { readyAt = performance.now(); sy = scrollY; vel = 0; measure(); }, { once: true });
   let running = false, sy = scrollY, prev = t0, told = false;
 
+  /* the first seconds on a real device decide: if most frames take longer than 50 ms, switch to the still version */
+  let seen = 0, slow = 0;
+  function watch(ms) {
+    if (seen > 90 || ms > 1000 || performance.now() - readyAt < 1200) return;
+    seen++; if (ms > 50) slow++;
+    if (seen === 60 && slow > 36) { weak = true; composer = null; renderer.setPixelRatio(1); lw = 0; layout(); renderer.setRenderTarget(null); setTimeout(sync); }
+  }
   function frame(now) {
     now = now || performance.now();
-    const t = (now - t0) / 1000, still = reduce.matches;
+    const t = (now - t0) / 1000, still = calm();
+    if (!still) watch(now - prev);
     const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000)); prev = now;
     const intro = still ? 1 : ease(Math.min(1, Math.max(0, (now - readyAt) / 2400)));
 
@@ -301,9 +333,11 @@
   }
   const start = () => { if (!running) { running = true; prev = performance.now(); renderer.setAnimationLoop(frame); } };
   const stop = () => { running = false; renderer.setAnimationLoop(null); };
-  function sync() { if (reduce.matches) { stop(); frame(); } else (document.hidden ? stop() : start()); }
+  function sync() { if (calm()) { stop(); frame(); } else (document.hidden ? stop() : start()); }
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', sync);
-  addEventListener('scroll', () => { if (reduce.matches) frame(); }, { passive: true });
+  let rest = 0;
+  addEventListener('scroll', () => { if (reduce.matches && !weak) frame(); else if (weak) { clearTimeout(rest); rest = setTimeout(frame, 140); } }, { passive: true });
+  addEventListener('resize', () => { if (calm()) frame(); });
   sync();
 })();
