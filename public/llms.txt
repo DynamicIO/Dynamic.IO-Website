@@ -6,6 +6,12 @@
 - [Home](https://www.dynamicio.net/): who we are and what we build
 - [Services](https://www.dynamicio.net/services): custom software, mobile apps, SaaS, AI integration, brand & digital experience, cybersecurity consulting
 - [3D websites](https://www.dynamicio.net/services/3d-web-development-company): custom 3D websites, product configurators and WebGL development
+- [Web development](https://www.dynamicio.net/services/web-development-company): Custom websites and web applications built by senior engineers in New York and Miami. Fast, easy to update and ready for Google. Book a free 20-minute call.
+- [Mobile app development](https://www.dynamicio.net/services/mobile-application-company): iPhone and Android app development from first sketch to App Store launch. Senior engineers in New York and Miami who also publish their own apps.
+- [Web security](https://www.dynamicio.net/services/web-security-implementation): Security reviews and hardening for websites, web apps and SaaS products. We find the weak spots, fix them in the code and explain it all in plain English.
+- [UI and UX design](https://www.dynamicio.net/services/ui-ux-design-services): UI and UX design for apps, websites and software, by a studio that also builds them. Research, prototypes and design systems your developers can use.
+- [Miami](https://www.dynamicio.net/locations/miami): Web and mobile app development in Miami for companies, universities and institutions. Meet us in person or work remotely. Free 20-minute call.
+- [New York City](https://www.dynamicio.net/locations/new-york-city): Web development, mobile apps and custom software for New York City companies and institutions, led by senior engineers. Meet in person or remotely. Book a call.
 - [Process](https://www.dynamicio.net/process): discover, architect, build, launch & evolve
 - [Studio](https://www.dynamicio.net/studio): about the team and where we work
 - [Contact](https://www.dynamicio.net/contact): start a project — info@dynamicio.net
