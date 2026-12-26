@@ -59,6 +59,7 @@
     window.__dioReady=true;dispatchEvent(new Event('dio:ready'));
     setTimeout(function(){L.style.display='none'},1300);
   }
+  if(!seen)setTimeout(finish,2600); /* whatever happens, the page is never held back longer than this */
   (function tick(){
     if(done||seen)return;
     var el=performance.now()-t0,goal=Math.min(target(),el/minTime,1);
