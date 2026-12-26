@@ -272,7 +272,7 @@
   /* the first seconds on a real device decide: if most frames take longer than 50 ms, switch to the still version */
   let seen = 0, slow = 0;
   function watch(ms) {
-    if (seen > 90 || ms > 1000 || performance.now() - readyAt < 1200) return;
+    if (seen > 90 || ms > 250 || document.hidden || performance.now() - readyAt < 1200) return;
     seen++; if (ms > 50) slow++;
     if (seen === 60 && slow > 36) { weak = true; composer = null; renderer.setPixelRatio(1); lw = 0; layout(); renderer.setRenderTarget(null); setTimeout(sync); }
   }
