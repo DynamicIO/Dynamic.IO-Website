@@ -55,17 +55,17 @@
     },
     {
       "source": "/services/web-development",
-      "destination": "/services#custom-software",
+      "destination": "/services/web-development-company",
       "permanent": true
     },
     {
       "source": "/services/app-development",
-      "destination": "/services#mobile-apps",
+      "destination": "/services/mobile-application-company",
       "permanent": true
     },
     {
       "source": "/services/mobile-app-development",
-      "destination": "/services#mobile-apps",
+      "destination": "/services/mobile-application-company",
       "permanent": true
     },
     {
@@ -80,22 +80,22 @@
     },
     {
       "source": "/web-development",
-      "destination": "/services#custom-software",
+      "destination": "/services/web-development-company",
       "permanent": true
     },
     {
       "source": "/web-development-services",
-      "destination": "/services#custom-software",
+      "destination": "/services/web-development-company",
       "permanent": true
     },
     {
       "source": "/app-development",
-      "destination": "/services#mobile-apps",
+      "destination": "/services/mobile-application-company",
       "permanent": true
     },
     {
       "source": "/mobile-app-development",
-      "destination": "/services#mobile-apps",
+      "destination": "/services/mobile-application-company",
       "permanent": true
     },
     {
@@ -159,36 +159,6 @@
       "permanent": true
     },
     {
-      "source": "/services/web-development-company",
-      "destination": "/services#custom-software",
-      "permanent": true
-    },
-    {
-      "source": "/services/mobile-application-company",
-      "destination": "/services#mobile-apps",
-      "permanent": true
-    },
-    {
-      "source": "/services/web-security-implementation",
-      "destination": "/services#cybersecurity",
-      "permanent": true
-    },
-    {
-      "source": "/services/ui-ux-design-services",
-      "destination": "/services#brand",
-      "permanent": true
-    },
-    {
-      "source": "/locations/miami",
-      "destination": "/studio",
-      "permanent": true
-    },
-    {
-      "source": "/locations/new-york-city",
-      "destination": "/studio",
-      "permanent": true
-    },
-    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
@@ -234,6 +204,16 @@
       "permanent": true
     },
     {
+      "source": "/locations/miami.html",
+      "destination": "/locations/miami",
+      "permanent": true
+    },
+    {
+      "source": "/locations/new-york-city.html",
+      "destination": "/locations/new-york-city",
+      "permanent": true
+    },
+    {
       "source": "/privacy.html",
       "destination": "/privacy",
       "permanent": true
@@ -251,6 +231,26 @@
     {
       "source": "/services/3d-web-development-company.html",
       "destination": "/services/3d-web-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-application-company.html",
+      "destination": "/services/mobile-application-company",
+      "permanent": true
+    },
+    {
+      "source": "/services/ui-ux-design-services.html",
+      "destination": "/services/ui-ux-design-services",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development-company.html",
+      "destination": "/services/web-development-company",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-security-implementation.html",
+      "destination": "/services/web-security-implementation",
       "permanent": true
     },
     {
@@ -294,6 +294,14 @@
       "destination": "/contact.html"
     },
     {
+      "source": "/locations/miami",
+      "destination": "/locations/miami.html"
+    },
+    {
+      "source": "/locations/new-york-city",
+      "destination": "/locations/new-york-city.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
@@ -308,6 +316,22 @@
     {
       "source": "/services/3d-web-development-company",
       "destination": "/services/3d-web-development-company.html"
+    },
+    {
+      "source": "/services/mobile-application-company",
+      "destination": "/services/mobile-application-company.html"
+    },
+    {
+      "source": "/services/ui-ux-design-services",
+      "destination": "/services/ui-ux-design-services.html"
+    },
+    {
+      "source": "/services/web-development-company",
+      "destination": "/services/web-development-company.html"
+    },
+    {
+      "source": "/services/web-security-implementation",
+      "destination": "/services/web-security-implementation.html"
     },
     {
       "source": "/studio",
