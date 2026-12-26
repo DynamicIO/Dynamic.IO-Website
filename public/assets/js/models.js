@@ -1,0 +1,257 @@
+/* Dynamic.IO — one 3D object per page, all in the logo's three finishes (silver, brand blue, graphite).
+   The home and 404 pages use the logo itself (scene.js). <div class="stage" data-scene="…"> picks one of:
+     services  six objects in orbit; each steps forward for its own section
+     process   a tower that is drawn, framed, built and lit as you scroll
+     studio    100+ tiles: a globe, a field, two skylines (New York and Miami), then the logo
+     contact   a paper plane
+     blog      a fan of pages
+     lock      the padlock from Services, for the privacy page
+   Each builder gets a kit from scene.js and returns { pitch, reach, update(s) } (reach = half its width), where s = { t, idx, kick, intro, still }.
+   idx is the scroll position counted in sections: 0 = hero centred, 1 = second section, 1.5 = halfway to the third. */
+window.DIO_MODELS = (kit) => {
+  const { T, group, touch, polish, facets, inFacet } = kit;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  /* read a value from a list with one entry per section */
+  const at = (list, idx) => { const i = clamp(Math.floor(idx), 0, list.length - 1); return mix(list[i], list[Math.min(i + 1, list.length - 1)], clamp(idx - i)); };
+
+  /* ---------- finishes ---------- */
+  const phys = (o) => new T.MeshPhysicalMaterial({ clearcoat: 0.6, clearcoatRoughness: 0.08, ...o });
+  const silver = phys({ color: 0xf3f5f8, metalness: 1, roughness: 0.22 });
+  const blue = phys({ color: 0x2486ff, metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.04 });
+  const graphite = phys({ color: 0x8a95a3, metalness: 1, roughness: 0.28 });
+  const ink = phys({ color: 0x12161c, metalness: 0.2, roughness: 0.25, clearcoat: 1 });
+  const glow = phys({ color: 0x2486ff, metalness: 0, roughness: 0.3, emissive: 0x2b8cff, emissiveIntensity: 1.1 });
+
+  /* ---------- shapes ---------- */
+  const B = touch ? 3 : 6, CS = touch ? 6 : 10;
+  function solid(shape, d, b) {
+    const g = new T.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: B, curveSegments: CS });
+    g.translate(0, 0, -(d / 2 - b)); polish(g, d / 2 - b, b); return g;
+  }
+  function slab(w, h, d, r, b = Math.min(0.04, d * 0.3)) {
+    const x = w / 2, y = h / 2, s = new T.Shape();
+    s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
+    s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+    return solid(s, d, b);
+  }
+  const add = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+  const many = (parent, geo, mat, n) => { const m = new T.InstancedMesh(geo, mat, n); m.frustumCulled = false; m.instanceMatrix.setUsage(T.DynamicDrawUsage); parent.add(m); return m; };
+  const D = new T.Object3D();
+  const put = (m, i, x, y, z, s = 1, rx = 0, ry = 0, rz = 0) => { D.position.set(x, y, z); D.rotation.set(rx, ry, rz); typeof s === 'number' ? D.scale.setScalar(Math.max(s, 1e-4)) : D.scale.set(...s.map((v) => Math.max(v, 1e-4))); D.updateMatrix(); m.setMatrixAt(i, D.matrix); };
+
+  /* ================= the six service objects ================= */
+
+  /* custom software: modules that lock into one system around a blue core */
+  function modules() {
+    const g = new T.Group(), geo = slab(0.74, 0.74, 0.74, 0.1, 0.05), cells = { s: [], k: [], b: [] };
+    for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+      if (x === 1 && y === 1 && z === 1) continue;                       /* one module still on its way in */
+      const n = Math.abs(x * 5 + y * 3 + z * 7 + 40);
+      (x === 0 && y === 0 ? cells.b : n % 3 === 0 ? cells.k : cells.s).push([x, y, z]);
+    }
+    const sets = [[many(g, geo, silver, cells.s.length), cells.s], [many(g, geo, graphite, cells.k.length), cells.k], [many(g, geo, blue, cells.b.length), cells.b]];
+    const last = add(g, geo, blue);
+    return { g, pitch: 0.42, turn: -0.35, update({ t, open }) {
+      const gap = 0.8 + open * 0.5 + Math.sin(t * 0.7) * 0.012;
+      for (const [m, list] of sets) { list.forEach((c, i) => put(m, i, c[0] * gap, c[1] * gap, c[2] * gap)); m.instanceMatrix.needsUpdate = true; }
+      const out = 1.35 + open + Math.sin(t * 0.9) * 0.06; last.position.set(gap * out, gap * out, gap * out); last.rotation.set(open + 0.12, open + 0.2, 0.08);
+    } };
+  }
+
+  /* mobile: a phone whose interface lifts off the glass */
+  function phone() {
+    const g = new T.Group();
+    add(g, slab(1.9, 3.8, 0.24, 0.32, 0.07), graphite); add(g, slab(1.74, 3.64, 0.05, 0.26, 0.015), ink, 0, 0, 0.115);
+    const parts = [
+      [slab(1.44, 0.92, 0.09, 0.14), blue, 0, 0.98, 0.34], [slab(0.66, 0.66, 0.09, 0.14), silver, -0.39, 0.06, 0.26], [slab(0.66, 0.66, 0.09, 0.14), graphite, 0.39, 0.06, 0.26],
+      [slab(1.44, 0.3, 0.08, 0.12), silver, 0, -0.56, 0.2], [slab(1.44, 0.3, 0.08, 0.12), graphite, 0, -0.96, 0.2], [slab(0.62, 0.09, 0.06, 0.04), silver, 0, -1.56, 0.17]
+    ].map(([geo, mat, x, y, z]) => [add(g, geo, mat, x, y, z), z]);
+    return { g, pitch: 0.08, turn: 0.12, update({ t, open }) { parts.forEach(([m, z], i) => (m.position.z = z + open * (0.5 + i * 0.1) + Math.sin(t * 0.8 + i) * 0.015)); } };
+  }
+
+  /* SaaS: tenants stacked on one platform, with the dashboard on top */
+  function layers() {
+    const g = new T.Group(), geo = slab(2.7, 2.7, 0.2, 0.34, 0.05).rotateX(-Math.PI / 2);
+    const plates = [graphite, blue, silver, ink].map((m) => add(g, geo, m)), top = new T.Group(); g.add(top);
+    const bars = [0.35, 0.6, 0.5, 0.95, 1.25].map((h, i) => { const m = add(top, slab(0.28, 1, 0.28, 0.06, 0.03).translate(0, 0.5, 0), i === 4 ? blue : silver, -0.84 + i * 0.42, 0.1, 0); m.userData.h = h; return m; });
+    return { g, pitch: 0.46, turn: -0.45, update({ t, open }) {
+      const gap = 0.5 + open * 0.45;
+      plates.forEach((p, i) => (p.position.y = -1.15 + i * gap)); top.position.y = -1.15 + 3 * gap;
+      bars.forEach((b, i) => (b.scale.y = b.userData.h * (1 + Math.sin(t * 0.9 + i * 1.3) * 0.07)));
+    } };
+  }
+
+  /* AI: a network with signals travelling to and from its core */
+  function network() {
+    const g = new T.Group(), R = 1.75, src = new T.IcosahedronGeometry(1, 1).attributes.position, V = [];
+    for (let i = 0; i < src.count; i++) { const v = new T.Vector3().fromBufferAttribute(src, i); if (!V.some((u) => u.distanceTo(v) < 0.01)) V.push(v); }
+    const E = []; V.forEach((a, i) => V.forEach((b, j) => { if (j > i && a.distanceTo(b) < 0.7) E.push([i, j]); }));
+    const seg = touch ? 10 : 18, ball = new T.SphereGeometry(1, seg * 2, seg);
+    const nodes = many(g, ball, silver, V.length), links = many(g, new T.CylinderGeometry(1, 1, 1, 8, 1, true), graphite, E.length), sig = many(g, ball, glow, 10);
+    const core = add(g, new T.SphereGeometry(0.62, 48, 32), blue), up = new T.Vector3(0, 1, 0), a = new T.Vector3(), b = new T.Vector3();
+    return { g, pitch: 0.15, turn: 0, update({ t, open }) {
+      const r = R * (1 + open * 0.18), P = V.map((v, i) => v.clone().multiplyScalar(r * (1 + Math.sin(t * 0.7 + i * 1.7) * 0.025)));
+      P.forEach((p, i) => put(nodes, i, p.x, p.y, p.z, i % 5 ? 0.075 : 0.13));
+      E.forEach(([i, j], k) => { a.copy(P[i]); b.copy(P[j]); D.position.copy(a).add(b).multiplyScalar(0.5); D.scale.set(0.014, a.distanceTo(b), 0.014); D.quaternion.setFromUnitVectors(up, b.sub(a).normalize()); D.updateMatrix(); links.setMatrixAt(k, D.matrix); });
+      for (let k = 0; k < 10; k++) { const e = E[(k * 11 + Math.floor(t * 0.45 + k * 0.37) * 7) % E.length], f = (t * 0.45 + k * 0.37) % 1; a.lerpVectors(P[e[0]], P[e[1]], f); put(sig, k, a.x, a.y, a.z, 0.07 * Math.sin(f * Math.PI)); }
+      nodes.instanceMatrix.needsUpdate = links.instanceMatrix.needsUpdate = sig.instanceMatrix.needsUpdate = true;
+      core.scale.setScalar(1 + Math.sin(t * 1.1) * 0.03); g.children.forEach((c) => (c.rotation.y = t * 0.12));
+    } };
+  }
+
+  /* brand: circle, square, triangle — the first shapes of any identity */
+  function identity() {
+    const g = new T.Group(), ring = add(g, new T.TorusGeometry(1.55, 0.2, touch ? 20 : 36, touch ? 72 : 128), silver);
+    const tri = new T.Shape(), p = [0, 1, 2].map((i) => new T.Vector2(Math.sin(i * 2.0944) * 1.15, Math.cos(i * 2.0944) * 1.15));
+    [0, 1, 2].forEach((i) => { const q = p[i], u = p[(i + 2) % 3].clone().lerp(q, 0.86), v = p[(i + 1) % 3].clone().lerp(q, 0.86); i ? tri.lineTo(u.x, u.y) : tri.moveTo(u.x, u.y); tri.quadraticCurveTo(q.x, q.y, v.x, v.y); }); tri.closePath();
+    const wedge = add(g, solid(tri, 0.44, 0.07), blue), box = add(g, slab(0.62, 0.62, 0.62, 0.1, 0.05), graphite), ball = add(g, new T.SphereGeometry(0.3, 40, 28), silver);
+    return { g, pitch: 0.1, turn: 0.2, update({ t, open }) {
+      ring.rotation.set(0.35 + Math.sin(t * 0.3) * 0.12, open * 1.4 + t * 0.15, 0); wedge.rotation.set(0, Math.sin(t * 0.4) * 0.3 - open, 0);
+      const a = t * 0.3, r = 2 + open * 0.4; box.position.set(Math.cos(a) * r, Math.sin(a) * 0.9, Math.sin(a) * r * 0.6); box.rotation.set(a, a * 0.7, 0);
+      ball.position.set(-Math.cos(a) * r, -Math.sin(a) * 0.9, -Math.sin(a) * r * 0.6);
+    } };
+  }
+
+  /* security: a padlock that closes as its section arrives */
+  function padlock() {
+    const g = new T.Group(), up = new T.Group(); g.add(up);
+    add(g, slab(2.5, 2.05, 0.95, 0.32, 0.12), graphite, 0, -0.62, 0);
+    add(g, slab(1.9, 1.45, 0.1, 0.22, 0.03), blue, 0, -0.62, 0.49);
+    add(g, new T.CylinderGeometry(0.2, 0.2, 0.08, 40).rotateX(Math.PI / 2), silver, 0, -0.48, 0.56); add(g, slab(0.15, 0.46, 0.08, 0.05, 0.02), silver, 0, -0.76, 0.56);
+    class Arch extends T.Curve { getPoint(u, v = new T.Vector3()) { const leg = 0.85, r = 0.78, len = leg * 2 + Math.PI * r, d = u * len; if (d < leg) return v.set(-r, d, 0); if (d > len - leg) return v.set(r, len - d, 0); const a = Math.PI - (d - leg) / r; return v.set(Math.cos(a) * r, leg + Math.sin(a) * r, 0); } }
+    add(up, new T.TubeGeometry(new Arch(), touch ? 56 : 110, 0.17, touch ? 14 : 28), silver);
+    return { g, pitch: 0.1, turn: 0.15, update({ open }) { const o = clamp(open); up.position.set(-0.78, 0.15 + smooth(o * 2) * 0.5, 0); up.children[0].position.x = 0.78; up.rotation.y = -smooth(o * 2 - 0.7) * 0.9; } };
+  }
+
+  /* ================= pages ================= */
+  const M = {};
+
+  M.services = () => {
+    const items = [modules(), phone(), layers(), network(), identity(), padlock()];
+    items.forEach((it) => { it.h = new T.Group(); it.h.add(it.g); group.add(it.h); });
+    return { pitch: 0.12, reach: 2.3, update({ t, idx, kick, intro }) {
+      const ring = Math.max(smooth(1 - idx * 1.8), smooth((idx - 6) * 1.8 - 0.8));   /* orbit for the hero and the closing sections */
+      items.forEach((it, i) => {
+        const away = Math.abs(idx - (i + 1)), focus = smooth(1 - away * 2);
+        const a = t * 0.16 + (i / 6) * Math.PI * 2 + idx * 0.5 + (1 - intro) * 2.5, R = 1.6 * (2 - intro);
+        const s = Math.max(focus, 0.36 * ring * intro);
+        it.h.visible = s > 0.004; if (!it.h.visible) return;
+        const k = 1 - focus;
+        it.h.position.set(Math.cos(a) * R * k * (ring > 0.01 ? 1 : 0), Math.sin(a) * 0.75 * k * (ring > 0.01 ? 1 : 0), Math.sin(a) * R * k * (ring > 0.01 ? 1 : 0));
+        it.h.scale.setScalar(s * 0.98);
+        it.g.rotation.set(it.pitch, it.turn + (idx - (i + 1)) * 2.2 * k + Math.sin(t * 0.35 + i) * 0.1, 0);
+        it.update({ t, open: clamp(away * 1.6) * (ring > 0.5 ? 0 : 1) + kick * 0.5 });
+      });
+    } };
+  };
+
+  M.lock = () => { const it = padlock(); group.add(it.g); return { pitch: 0.1, reach: 1.5, update({ t, kick, intro }) { it.update({ t, open: (1 - intro) * 1.2 + kick * 0.6 }); it.g.rotation.y = Math.sin(t * 0.3) * 0.12; } }; };
+
+  /*                       hero  discover architect build launch principles cta */
+  M.process = () => {
+    const F = 13, H = 0.275, base = -1.95, tw = new T.Group(); group.add(tw);
+    const floors = many(tw, slab(1.9, 1.9, 0.1, 0.22, 0.03).rotateX(-Math.PI / 2), silver, F + 1);
+    const lit = phys({ color: 0x1a2634, metalness: 0.3, roughness: 0.18, clearcoat: 1, emissive: 0x2b8cff, emissiveIntensity: 0 });
+    const glass = many(tw, slab(1.62, 1.62, H - 0.1, 0.18, 0.02).rotateX(-Math.PI / 2), lit, F);
+    const dark = many(tw, glass.geometry, ink, F), asleep = (i) => i === 2 || i === 6 || i === 7 || i === 11;   /* a few floors stay dark, like any real building */
+    const core = add(tw, new T.CylinderGeometry(0.3, 0.3, 1, 40).translate(0, 0.5, 0), graphite, 0, base, 0);
+    const spire = add(tw, new T.CylinderGeometry(0.025, 0.06, 1, 20).translate(0, 0.5, 0), blue);
+    add(tw, slab(2.6, 2.6, 0.14, 0.3, 0.04).rotateX(-Math.PI / 2), graphite, 0, base - 0.16, 0);
+    const plan = new T.LineBasicMaterial({ color: 0x4a9dff, transparent: true, opacity: 0, depthWrite: false }), draw = new T.Group(); tw.add(draw);
+    const sq = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => new T.Vector3(x * 0.95, 0, z * 0.95)), sg = new T.BufferGeometry().setFromPoints(sq);
+    const size = (i) => 1 - i * 0.026, twist = (i) => i * 0.085;
+    for (let i = 0; i <= F; i++) { const l = new T.LineLoop(sg, plan); l.position.y = base + i * H; l.rotation.y = twist(i); l.scale.setScalar(size(i)); draw.add(l); }
+    for (let c = 0; c < 4; c++) draw.add(new T.Line(new T.BufferGeometry().setFromPoints(Array.from({ length: F + 1 }, (_, i) => sq[c].clone().multiplyScalar(size(i)).applyAxisAngle(new T.Vector3(0, 1, 0), twist(i)).setY(base + i * H))), plan));
+    const Fl = [1, 0, 0.05, 0.62, 1, 1, 1], Co = [1, 0, 1, 1, 1, 1, 1], Pl = [0, 0.95, 0.8, 0.45, 0, 0, 0], Li = [0.9, 0, 0, 0.05, 1, 1, 1];
+    return { pitch: 0.24, reach: 2.05, update({ t, idx, kick, intro }) {
+      const built = at(Fl, idx) * intro, l = at(Li, idx) * intro;
+      for (let i = 0; i <= F; i++) {
+        const q = smooth(clamp((built * (F + 4) - i) / 3)), y = base + i * H + (1 - q) * 2.2 + kick * i * 0.03, s = size(i) * smooth(q * 1.6), r = twist(i) + (1 - q) * 1.3;
+        put(floors, i, 0, y, 0, s, 0, r); if (i < F) { put(glass, i, 0, y + H / 2, 0, asleep(i) ? 0 : s * 0.995, 0, r); put(dark, i, 0, y + H / 2, 0, asleep(i) ? s * 0.995 : 0, 0, r); }
+      }
+      floors.instanceMatrix.needsUpdate = glass.instanceMatrix.needsUpdate = dark.instanceMatrix.needsUpdate = true;
+      core.scale.y = Math.max(0.001, at(Co, idx) * intro * F * H); const top = smooth((built - 0.86) * 8);
+      spire.visible = top > 0.01; spire.position.y = base + F * H; spire.scale.y = Math.max(0.001, top * 0.5);
+      plan.opacity = at(Pl, idx) * intro; draw.visible = plan.opacity > 0.01;
+      lit.emissiveIntensity = l * (0.42 + Math.sin(t * 0.8) * 0.05);
+      tw.rotation.y = 0.5 + idx * 0.7 + Math.sin(t * 0.25) * 0.12;
+    } };
+  };
+
+  /*                    hero globe → field → skylines → logo */
+  M.studio = () => {
+    const step = 11, cells = [];
+    for (let y = 4; y < 180; y += step) for (let x = 92; x < 296; x += step) { const f = facets.findIndex((q) => inFacet(q.p, x, y)); if (f >= 0) cells.push([x, y, f]); }
+    const N = cells.length, tile = many(group, slab(0.215, 0.215, 0.13, 0.045, 0.02), phys({ color: 0xffffff, metalness: 0.75, roughness: 0.24, clearcoat: 1 }), N);
+    const col = [0xf3f5f8, 0x2486ff, 0x7e8997].map((c) => new T.Color(c)); cells.forEach((c, i) => tile.setColorAt(i, col[c[2]]));
+    const order = cells.map((_, i) => (i * 47) % N), rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const M4 = new T.Matrix4(), Z = new T.Vector3(), U = new T.Vector3(0, 1, 0);
+    const globe = [], field = [], city = [], mark = [];
+    const tallNY = [3, 5, 4, 8, 6, 10, 5, 7, 4], tallMI = [2, 4, 3, 5, 7, 4, 6, 3, 2], spots = [];
+    [[tallNY, -1.25], [tallMI, 1.25]].forEach(([h, cx]) => h.forEach((n, c) => { for (let k = 0; k < n; k++) spots.push([cx + (c % 3 - 1) * 0.36, -1.5 + k * 0.25, (Math.floor(c / 3) - 1) * 0.36]); }));
+    for (let i = 0; i < N; i++) {
+      const j = order[i], y = 1 - (j + 0.5) / N * 2, r = Math.sqrt(1 - y * y), a = j * 2.39996;
+      Z.set(Math.cos(a) * r, y, Math.sin(a) * r); M4.lookAt(Z, new T.Vector3(), U);
+      globe.push({ p: Z.clone().multiplyScalar(1.85), q: new T.Quaternion().setFromRotationMatrix(M4), s: 1.15 });
+      field.push({ p: new T.Vector3((rnd(i, 1) - 0.5) * 9, (rnd(i, 2) - 0.5) * 5.4, (rnd(i, 3) - 0.5) * 4 - 1), q: new T.Quaternion().setFromEuler(new T.Euler(rnd(i, 4) * 6, rnd(i, 5) * 6, 0)), s: 1 });
+      const sp = spots[j];
+      if (sp) city.push({ p: new T.Vector3(...sp), q: new T.Quaternion(), s: 1.1 });
+      else { const u = (j - spots.length + 0.5) / Math.max(1, N - spots.length); city.push({ p: new T.Vector3(mix(-0.89, 1.25, u), mix(1.08, 0.36, u) + Math.sin(u * Math.PI) * 0.85, 0), q: new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), Math.PI / 4), s: 0.5 }); }
+      mark.push({ p: new T.Vector3((cells[i][0] - 195) / 46, -(cells[i][1] - 92) / 46, 0), q: new T.Quaternion(), s: 1 });
+    }
+    const forms = [globe, field, globe, globe, city, mark], P = new T.Vector3(), Q = new T.Quaternion(), S = new T.Vector3(), spun = new T.Group(); spun.add(tile); group.add(spun);
+    return { pitch: 0.12, reach: 2.25, update({ t, idx, kick, intro }) {
+      const i0 = clamp(Math.floor(idx), 0, forms.length - 2), f = clamp(idx - i0), A = forms[i0], Bf = forms[i0 + 1];
+      for (let i = 0; i < N; i++) {
+        const e = smooth(clamp(f * 1.5 - rnd(i, 6) * 0.5)), a = A[i], b = Bf[i], arc = Math.sin(e * Math.PI);
+        P.lerpVectors(a.p, b.p, e); P.z += arc * (0.4 + rnd(i, 7) * 0.9); P.y += arc * (rnd(i, 8) - 0.5) * 0.9 + Math.sin(t * 0.7 + i) * 0.012;
+        P.multiplyScalar(1 + kick * 0.18 + (1 - intro) * (1 + rnd(i, 9) * 2)); Q.slerpQuaternions(a.q, b.q, e); S.setScalar(mix(a.s, b.s, e) * Math.max(0.001, intro));
+        M4.compose(P, Q, S); tile.setMatrixAt(i, M4);
+      }
+      tile.instanceMatrix.needsUpdate = true;
+      const round = at([1, 1, 1, 1, 0, 0], idx);                                   /* the globe turns; skylines and logo face you */
+      spun.rotation.y = round * Math.sin(t * 0.12) * 1.2 + (1 - round) * Math.sin(t * 0.3) * 0.1;
+    } };
+  };
+
+  M.contact = () => {
+    /* folded sheet: every face is a thin solid prism, so edges catch the light */
+    const V = (x, y, z) => new T.Vector3(x, y, z);
+    function fold(a, b, c, th = 0.035) {
+      const n = b.clone().sub(a).cross(c.clone().sub(a)).normalize().multiplyScalar(th / 2), hi = [a, b, c].map((v) => v.clone().add(n)), lo = [a, b, c].map((v) => v.clone().sub(n)), o = [];
+      const tri = (...v) => v.forEach((p) => o.push(p.x, p.y, p.z)); tri(...hi); tri(lo[2], lo[1], lo[0]);
+      for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; tri(lo[i], lo[j], hi[j]); tri(lo[i], hi[j], hi[i]); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o, 3)); g.computeVertexNormals(); return g;
+    }
+    const plane = new T.Group(), nose = V(2.1, 0, 0), spine = V(-1.5, 0.02, 0), keel = V(-1.35, -0.72, 0); group.add(plane);
+    for (const s of [1, -1]) {
+      const wing = [nose, spine.clone().setZ(0.1 * s), V(-1.75, 0.3, 1.55 * s)], side = [nose, keel, spine.clone().setZ(0.1 * s)];
+      add(plane, fold(...(s > 0 ? [wing[0], wing[1], wing[2]] : [wing[0], wing[2], wing[1]])), s > 0 ? silver : blue); add(plane, fold(...side), graphite);
+    }
+    const n = 16, trail = many(group, slab(0.24, 0.07, 0.07, 0.034, 0.016), blue, n), home = V(0, 0, 0);
+    return { pitch: 0.05, reach: 2.2, update({ t, idx, kick, intro }) {
+      const g = 1 - intro, bob = Math.sin(t * 0.8) * 0.09;
+      plane.position.set(home.x - g * 6, bob - g * 2.5 + kick * 0.2, 0);
+      plane.rotation.set(0.66 + Math.sin(t * 0.55) * 0.1 + idx * 0.12, 0.25 + idx * 0.35, 0.42 + Math.sin(t * 0.8 + 0.8) * 0.05 - g * 0.3);
+      for (let i = 0; i < n; i++) { /* dashes curl away behind the tail */
+        const u = (i + (t * 0.5) % 1) / n, x = -1.45 - u * 1.25, y = -0.75 - u * 0.35 - Math.sin(u * 5.2) * 0.42; put(trail, i, x, y + bob * (1 - u), -u * 0.6, Math.sin(Math.min(1, u * 5) * Math.PI / 2) * (1 - u) * intro, 0, 0, 0.35 + Math.cos(u * 5.2) * 0.75);
+      }
+      trail.instanceMatrix.needsUpdate = true;
+    } };
+  };
+
+  M.blog = () => {
+    const page = slab(2.1, 2.9, 0.05, 0.12, 0.014).translate(0, 1.45, 0), n = 7, mats = [graphite, silver, graphite, silver, graphite, blue, silver];
+    const sheets = mats.map((m) => { const p = new T.Group(); add(p, page, m); group.add(p); return p; }), front = sheets[n - 1];
+    add(front, slab(1.5, 0.62, 0.05, 0.07, 0.014), blue, 0, 2.32, 0.05);
+    [1.5, 1.5, 1.32, 1.5, 0.9].forEach((w, i) => add(front, slab(w, 0.085, 0.03, 0.035, 0.01), ink, (w - 1.5) / 2, 1.72 - i * 0.24, 0.035));
+    return { pitch: 0.14, reach: 1.95, update({ t, idx, kick, intro }) {
+      const spread = (0.11 + Math.sin(t * 0.4) * 0.008 + kick * 0.08 + at([0.03, 0, 0.05], idx)) * intro;
+      sheets.forEach((p, i) => { const k = i - (n - 1) / 2; p.position.set(-k * 0.05, -1.55, (i - n / 2) * 0.13); p.rotation.set(0, 0, -k * spread + 0.02); });
+    } };
+  };
+
+  return M;
+};

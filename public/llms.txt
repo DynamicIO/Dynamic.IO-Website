@@ -1,0 +1,17 @@
+# Dynamic.IO
+
+> Dynamic.IO LLC is a senior engineering studio between New York and Miami building custom software, mobile apps, SaaS products, AI integrations, brand and digital experiences, and cybersecurity consulting. 100+ apps and websites shipped.
+
+## Pages
+- [Home](https://www.dynamicio.net/): who we are and what we build
+- [Services](https://www.dynamicio.net/services): custom software, mobile apps, SaaS, AI integration, brand & digital experience, cybersecurity consulting
+- [Process](https://www.dynamicio.net/process): discover, architect, build, launch & evolve
+- [Studio](https://www.dynamicio.net/studio): about the team and where we work
+- [Contact](https://www.dynamicio.net/contact): start a project — info@dynamicio.net
+
+## Blog
+- [How to Choose a Web Development Company in NYC (2026 Guide)](https://www.dynamicio.net/blog/how-to-choose-a-web-development-company-in-nyc): A practical 2026 guide to picking a web development or mobile app company in New York City — what to ask, NYC-specific pricing, and how to vet remote vs. local agencies.
+- [How to Choose a Web Development Company in Miami (2026 Guide)](https://www.dynamicio.net/blog/how-to-choose-a-web-development-company-in-miami): A practical 2026 guide to choosing a web development or mobile app company in Miami, FL — what to ask, what to budget, and how to avoid the wrong fit.
+- [The 2026 SEO Checklist for Next.js Websites](https://www.dynamicio.net/blog/seo-checklist-for-nextjs-websites-2026): A complete, practical SEO checklist for Next.js 14 sites — metadata, sitemap, schema, Core Web Vitals, and llms.txt.
+- [Core Web Vitals in 2026: LCP, INP, and CLS Explained](https://www.dynamicio.net/blog/core-web-vitals-explained): Plain-English guide to Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift — and how to fix each.
+- [How Much Does a Custom Website Cost in 2026?](https://www.dynamicio.net/blog/how-much-does-a-website-cost-2026): Transparent 2026 pricing for marketing sites, e-commerce, and custom web apps — plus what drives the cost up or down.
