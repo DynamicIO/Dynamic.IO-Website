@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Next.js SEO Checklist | Dynamic.IO</title>
+<meta name="claude:search" content="Dynamic.IO company website, home page. A dark, cinematic multi-page studio site with a 3D logo, scroll animations and pages for services, process, studio and contact.">
+<meta name="description" content="The definitive Next.js 14 SEO checklist for 2026: metadata, App Router sitemap, JSON-LD schema, Core Web Vitals, and llms.txt.">
+<link rel="canonical" href="https://www.dynamicio.net/blog/seo-checklist-for-nextjs-websites-2026">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0C0E11">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-01-15">
+<meta property="og:site_name" content="Dynamic.IO">
+<meta property="og:title" content="2026 Next.js SEO Checklist | Dynamic.IO">
+<meta property="og:description" content="The definitive Next.js 14 SEO checklist for 2026: metadata, App Router sitemap, JSON-LD schema, Core Web Vitals, and llms.txt.">
+<meta property="og:url" content="https://www.dynamicio.net/blog/seo-checklist-for-nextjs-websites-2026">
+<meta property="og:image" content="https://www.dynamicio.net/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 Next.js SEO Checklist | Dynamic.IO">
+<meta name="twitter:description" content="The definitive Next.js 14 SEO checklist for 2026: metadata, App Router sitemap, JSON-LD schema, Core Web Vitals, and llms.txt.">
+<meta name="twitter:image" content="https://www.dynamicio.net/assets/img/og.jpg">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The 2026 SEO Checklist for Next.js Websites", "description": "A complete, practical SEO checklist for Next.js 14 sites — metadata, sitemap, schema, Core Web Vitals, and llms.txt.", "datePublished": "2026-01-15", "dateModified": "2026-05-20", "mainEntityOfPage": "https://www.dynamicio.net/blog/seo-checklist-for-nextjs-websites-2026", "author": {"@type": "Organization", "name": "Dynamic.IO"}, "publisher": {"@id": "https://www.dynamicio.net/#org"}, "image": "https://www.dynamicio.net/assets/img/og.jpg", "keywords": "SEO, Next.js, Web Development"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dynamicio.net/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.dynamicio.net/blog"}, {"@type": "ListItem", "position": 3, "name": "The 2026 SEO Checklist for Next.js Websites", "item": "https://www.dynamicio.net/blog/seo-checklist-for-nextjs-websites-2026"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Next.js need an SEO plugin like Yoast?", "acceptedAnswer": {"@type": "Answer", "text": "No. Next.js 14 ships with a first-class Metadata API plus file-based sitemap.ts and robots.ts. You do not need a plugin."}}, {"@type": "Question", "name": "How long does it take Google to index a Next.js site?", "acceptedAnswer": {"@type": "Answer", "text": "After submitting your sitemap in Google Search Console, most pages are indexed within 3–14 days. New pages are usually picked up within 24–72 hours."}}, {"@type": "Question", "name": "Do I still need llms.txt if I have robots.txt?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. robots.txt controls traditional crawlers; llms.txt is a new standard specifically for large language model crawlers and AI search engines."}}]}</script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="ld-mark" viewBox="88 0 212 181"><polygon class="f1" points="198,2 268,126 156,67"/><polygon class="f2" points="148,80 205,107 165,178 95,172"/><polygon class="f3" points="215,122 282,148 292,172 188,178"/></svg>
+  <div class="ld-foot"><span class="ld-name">Dynamic.IO</span><span class="ld-count" id="ld-count">0</span></div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+</div>
+<noscript><style>.loader{display:none}</style></noscript>
+<script>
+/* loading screen: counts real progress (page, fonts, 3D) and then lifts */
+(function(){
+  var L=document.getElementById('loader'),C=document.getElementById('ld-count'),B=document.getElementById('ld-bar');
+  document.documentElement.classList.add('loading');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+  try{seen=sessionStorage.getItem('dio-seen')==='1';sessionStorage.setItem('dio-seen','1')}catch(e){}
+  if('scrollRestoration' in history&&!location.hash)history.scrollRestoration='manual';
+  if(seen)L.classList.add('pass');else if(rm)L.classList.add('quick');
+  var steps={dom:0,load:0,fonts:0,scene:document.querySelector('.stage')?0:1},shown=0,t0=performance.now(),done=false;
+  var minTime=seen||rm?300:650,maxTime=1800;
+  function target(){var n=0,k;for(k in steps)n+=steps[k];return n/4}
+  document.addEventListener('DOMContentLoaded',function(){steps.dom=1;if(seen)finish()});
+  addEventListener('load',function(){steps.load=1});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){steps.fonts=1});else steps.fonts=1;
+  addEventListener('dio:scene',function(){steps.scene=1});
+  function finish(){
+    if(done)return;done=true;C.textContent='100';B.style.transform='scaleX(1)';
+    if(!location.hash)scrollTo(0,0);
+    L.classList.add('done');document.documentElement.classList.remove('loading');document.documentElement.classList.add('ready');
+    window.__dioReady=true;dispatchEvent(new Event('dio:ready'));
+    setTimeout(function(){L.style.display='none'},1300);
+  }
+  (function tick(){
+    if(done||seen)return;
+    var el=performance.now()-t0,goal=Math.min(target(),el/minTime,1);
+    if(el>maxTime)goal=1;
+    shown+=(goal-shown)*0.22;if(goal-shown<0.004)shown=goal;
+    var p=Math.round(shown*100);C.textContent=p;B.style.transform='scaleX('+shown+')';
+    if(shown>=1)setTimeout(finish,seen?0:80);else requestAnimationFrame(tick);
+  })();
+})();
+</script>
+<div class="wipe" aria-hidden="true"></div>
+<div class="stage" data-scene="blog" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Dynamic.IO home"><img src="/assets/img/logo-512.png" alt="Dynamic.IO" width="148" height="26"></a>
+    <nav class="nav" aria-label="Main"><a href="/services">Services</a><a href="/process">Process</a><a href="/studio">Studio</a><a href="/contact">Contact</a></nav>
+    <a class="btn btn-solid" href="/contact#call">Book a call</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="/">Home</a><a href="/services">Services</a><a href="/process">Process</a><a href="/studio">Studio</a><a href="/contact">Contact</a>
+  <a class="btn btn-solid" href="/contact#call">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="sheet-mail" href="mailto:info@dynamicio.net">info@dynamicio.net</a>
+</div>
+<main id="main">
+<article class="post" data-pose="x:3.7 y:.5 s:.8 o:.8" data-pose-m="x:0 y:2.6 s:.36 ex:.9 o:.16">
+  <div class="wrap"><div class="prose">
+    <p class="post-meta"><a href="/blog">Blog</a><span>January 15, 2026</span><span>9 min read</span></p>
+    <h1 data-split>The 2026 SEO Checklist for Next.js Websites</h1>
+    <p class="lede">Next.js 14 ships with first-class SEO primitives — the Metadata API, the App Router sitemap and robots files, streaming SSR, and built-in image optimization. Here is the exact checklist we run before every launch in 2026.</p>
+    <h2 id="why-nextjs">Why Next.js is built for SEO</h2><p>Next.js renders HTML on the server by default, which means crawlers see fully populated markup instead of an empty &lt;div id=&quot;root&quot;&gt;. Combined with the new Metadata API, App Router file-based sitemap, and built-in image optimization, you can ship a technically perfect SEO foundation in a single afternoon.</p><h2 id="checklist">The 14-point checklist</h2><ol><li>Set metadataBase in app/layout.tsx</li><li>Add a unique &lt;title&gt; and meta description per route</li><li>Define canonical URLs with alternates.canonical</li><li>Generate app/sitemap.ts with every dynamic route</li><li>Generate app/robots.ts pointing to your sitemap</li><li>Add Organization + WebSite JSON-LD site-wide</li><li>Add Service / Article / FAQPage JSON-LD per page type</li><li>Use next/image for every above-the-fold image</li><li>Hit LCP &lt; 2.5s, INP &lt; 200ms, CLS &lt; 0.1</li><li>Add Open Graph + Twitter Card metadata</li><li>Add hreflang if you serve multiple locales</li><li>Add llms.txt for AI crawlers (ChatGPT, Perplexity, Claude)</li><li>Submit your sitemap to Google Search Console</li><li>Set up Google Analytics 4 + Search Console + Bing Webmaster</li></ol><h2 id="metadata-base">1. Set metadataBase once</h2><p>Setting metadataBase in your root layout gives every page a canonical absolute URL for Open Graph and canonical tags. Without it, Next.js will warn you at build time and your social previews will break.</p><pre><code>export const metadata = {
+  metadataBase: new URL(&#x27;https://yourdomain.com&#x27;),
+}</code></pre><h2 id="sitemap">2. Generate the sitemap from data, not by hand</h2><p>Hand-maintained sitemaps go stale fast. Loop over your central content sources (services, blog posts, projects) inside app/sitemap.ts so every new route is indexed automatically.</p><h2 id="schema">3. Add schema markup per page type</h2><p>Google rewards rich results. We add Organization + WebSite globally, Service on service pages, BreadcrumbList on nested pages, BlogPosting on blog posts, and FAQPage anywhere we list FAQs.</p><h2 id="llms-txt">4. Do not skip llms.txt</h2><p>llms.txt is the new robots.txt for AI search. ChatGPT, Perplexity, and Claude crawl it to understand your site&#x27;s structure and which pages are canonical. Add one at /llms.txt today.</p><div class="post-cta"><p>Want us to run this checklist on your site?</p><a class="btn btn-solid" href="/contact">Get a free SEO audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <h2>Questions</h2><div class="faq"><details><summary>Does Next.js need an SEO plugin like Yoast?</summary><p>No. Next.js 14 ships with a first-class Metadata API plus file-based sitemap.ts and robots.ts. You do not need a plugin.</p></details><details><summary>How long does it take Google to index a Next.js site?</summary><p>After submitting your sitemap in Google Search Console, most pages are indexed within 3–14 days. New pages are usually picked up within 24–72 hours.</p></details><details><summary>Do I still need llms.txt if I have robots.txt?</summary><p>Yes. robots.txt controls traditional crawlers; llms.txt is a new standard specifically for large language model crawlers and AI search engines.</p></details></div>
+    <h2>Keep reading</h2>
+    <ul class="names"><li><a href="/blog/core-web-vitals-explained">Core Web Vitals in 2026: LCP, INP, and CLS Explained<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="/blog/how-much-does-a-website-cost-2026">How Much Does a Custom Website Cost in 2026?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+  </div></div>
+</article>
+<section class="scene room" data-pose="x:3.3 y:.2 s:1 ex:0 g:1" data-pose-m="x:0 y:1.35 s:.52 o:1 g:1">
+  <div class="wrap">
+    <div style="max-width:620px">
+      <h2 data-scramble>Have something ambitious to build?</h2>
+      <p class="lede mute" style="margin-top:28px" data-reveal>Tell us what you’re making. We’ll come back with how we’d architect it.</p>
+      <a class="mail" href="mailto:info@dynamicio.net" data-reveal>info@dynamicio.net <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="row" style="margin-top:36px" data-reveal><a class="btn btn-solid" href="/contact#call">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-line" href="/contact#brief-section">Send a project brief</a></div>
+    </div></div>
+</section>
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="/assets/img/logo-512.png" alt="Dynamic.IO" width="160" height="28" loading="lazy" style="height:28px;width:auto">
+        <p class="mute" style="margin-top:20px;max-width:22em">A senior engineering studio building software, apps and digital products between New York and Miami.</p>
+      </div>
+      <div><h4>Studio</h4><ul><li><a href="/services">Services</a></li><li><a href="/process">Process</a></li><li><a href="/studio">About</a></li><li><a href="/blog">Blog</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="mailto:info@dynamicio.net">info@dynamicio.net</a></li><li><a href="/contact#call">Book a call</a></li><li><a href="/contact#brief-section">Send a brief</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/dynamic.i0/" rel="noopener" target="_blank">Instagram @dynamic.i0</a></li></ul></div>
+    </div>
+    <svg class="foot-word" viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs">DYNAMIC.IO</text></svg>
+    <div class="foot-base"><span>© <span data-year>2026</span> Dynamic.IO LLC. All rights reserved. · <a href="/privacy" style="text-decoration:underline">Privacy policy</a></span></div>
+  </div>
+</footer>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/vendor/three.bundle.min.js" defer></script>
+<script src="/assets/js/models.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/stats.js" defer></script>
+</body>
+</html>

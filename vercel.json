@@ -1,0 +1,364 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dynamicio.net"
+        }
+      ],
+      "destination": "https://www.dynamicio.net/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dynamicio.vercel.app"
+        }
+      ],
+      "destination": "https://www.dynamicio.net/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development-company",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-application-company",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/services/3d-web-development-company",
+      "destination": "/services#brand",
+      "permanent": true
+    },
+    {
+      "source": "/services/technology-consulting-services",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/website-performance-optimization",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-security-implementation",
+      "destination": "/services#cybersecurity",
+      "permanent": true
+    },
+    {
+      "source": "/services/ui-ux-design-services",
+      "destination": "/services#brand",
+      "permanent": true
+    },
+    {
+      "source": "/services/database-architecture-services",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/app-development",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/services/mobile-app-development",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/services/3d-development",
+      "destination": "/services#brand",
+      "permanent": true
+    },
+    {
+      "source": "/services/consulting",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path+",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/web-development",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/web-development-services",
+      "destination": "/services#custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/app-development",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/mobile-app-development",
+      "destination": "/services#mobile-apps",
+      "permanent": true
+    },
+    {
+      "source": "/3d-development",
+      "destination": "/services#brand",
+      "permanent": true
+    },
+    {
+      "source": "/consulting",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/locations",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:path*",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/articles",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-explained.html",
+      "destination": "/blog/core-web-vitals-explained",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-much-does-a-website-cost-2026.html",
+      "destination": "/blog/how-much-does-a-website-cost-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-choose-a-web-development-company-in-miami.html",
+      "destination": "/blog/how-to-choose-a-web-development-company-in-miami",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-choose-a-web-development-company-in-nyc.html",
+      "destination": "/blog/how-to-choose-a-web-development-company-in-nyc",
+      "permanent": true
+    },
+    {
+      "source": "/blog/seo-checklist-for-nextjs-websites-2026.html",
+      "destination": "/blog/seo-checklist-for-nextjs-websites-2026",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/process.html",
+      "destination": "/process",
+      "permanent": true
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/studio.html",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/thanks.html",
+      "destination": "/thanks",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/core-web-vitals-explained",
+      "destination": "/blog/core-web-vitals-explained.html"
+    },
+    {
+      "source": "/blog/how-much-does-a-website-cost-2026",
+      "destination": "/blog/how-much-does-a-website-cost-2026.html"
+    },
+    {
+      "source": "/blog/how-to-choose-a-web-development-company-in-miami",
+      "destination": "/blog/how-to-choose-a-web-development-company-in-miami.html"
+    },
+    {
+      "source": "/blog/how-to-choose-a-web-development-company-in-nyc",
+      "destination": "/blog/how-to-choose-a-web-development-company-in-nyc.html"
+    },
+    {
+      "source": "/blog/seo-checklist-for-nextjs-websites-2026",
+      "destination": "/blog/seo-checklist-for-nextjs-websites-2026.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/process",
+      "destination": "/process.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/studio",
+      "destination": "/studio.html"
+    },
+    {
+      "source": "/thanks",
+      "destination": "/thanks.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-2RHRrnJV5vy3pYAdP2C/AfzWyCSwPgMfiF65OVS1THc=' 'sha256-eLtv1QEVFGbjikB3n7UucB2Xunw4dj17F5ETWwVQBuM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.emailjs.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(js|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(fonts|vendor|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}

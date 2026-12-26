@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Web Vitals Explained (2026) — LCP, INP, CLS | Dynamic.IO</title>
+<meta name="claude:search" content="Dynamic.IO company website, home page. A dark, cinematic multi-page studio site with a 3D logo, scroll animations and pages for services, process, studio and contact.">
+<meta name="description" content="Learn what Core Web Vitals are, why they matter for SEO, and how to fix poor LCP, INP, and CLS scores in 2026.">
+<link rel="canonical" href="https://www.dynamicio.net/blog/core-web-vitals-explained">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0C0E11">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-02-12">
+<meta property="og:site_name" content="Dynamic.IO">
+<meta property="og:title" content="Core Web Vitals Explained (2026) — LCP, INP, CLS | Dynamic.IO">
+<meta property="og:description" content="Learn what Core Web Vitals are, why they matter for SEO, and how to fix poor LCP, INP, and CLS scores in 2026.">
+<meta property="og:url" content="https://www.dynamicio.net/blog/core-web-vitals-explained">
+<meta property="og:image" content="https://www.dynamicio.net/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Core Web Vitals Explained (2026) — LCP, INP, CLS | Dynamic.IO">
+<meta name="twitter:description" content="Learn what Core Web Vitals are, why they matter for SEO, and how to fix poor LCP, INP, and CLS scores in 2026.">
+<meta name="twitter:image" content="https://www.dynamicio.net/assets/img/og.jpg">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Core Web Vitals in 2026: LCP, INP, and CLS Explained", "description": "Plain-English guide to Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift — and how to fix each.", "datePublished": "2026-02-12", "dateModified": "2026-02-12", "mainEntityOfPage": "https://www.dynamicio.net/blog/core-web-vitals-explained", "author": {"@type": "Organization", "name": "Dynamic.IO"}, "publisher": {"@id": "https://www.dynamicio.net/#org"}, "image": "https://www.dynamicio.net/assets/img/og.jpg", "keywords": "Performance, SEO, Core Web Vitals"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dynamicio.net/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.dynamicio.net/blog"}, {"@type": "ListItem", "position": 3, "name": "Core Web Vitals in 2026: LCP, INP, and CLS Explained", "item": "https://www.dynamicio.net/blog/core-web-vitals-explained"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are Core Web Vitals a Google ranking factor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Google confirmed Core Web Vitals as a ranking signal in the Page Experience update, and INP officially replaced FID in March 2024."}}, {"@type": "Question", "name": "What tools measure Core Web Vitals?", "acceptedAnswer": {"@type": "Answer", "text": "Use PageSpeed Insights for lab + field data, Google Search Console for site-wide field data, and Vercel Analytics or a RUM tool for real-time monitoring."}}]}</script>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="ld-mark" viewBox="88 0 212 181"><polygon class="f1" points="198,2 268,126 156,67"/><polygon class="f2" points="148,80 205,107 165,178 95,172"/><polygon class="f3" points="215,122 282,148 292,172 188,178"/></svg>
+  <div class="ld-foot"><span class="ld-name">Dynamic.IO</span><span class="ld-count" id="ld-count">0</span></div>
+  <div class="ld-bar"><i id="ld-bar"></i></div>
+</div>
+<noscript><style>.loader{display:none}</style></noscript>
+<script>
+/* loading screen: counts real progress (page, fonts, 3D) and then lifts */
+(function(){
+  var L=document.getElementById('loader'),C=document.getElementById('ld-count'),B=document.getElementById('ld-bar');
+  document.documentElement.classList.add('loading');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+  try{seen=sessionStorage.getItem('dio-seen')==='1';sessionStorage.setItem('dio-seen','1')}catch(e){}
+  if('scrollRestoration' in history&&!location.hash)history.scrollRestoration='manual';
+  if(seen)L.classList.add('pass');else if(rm)L.classList.add('quick');
+  var steps={dom:0,load:0,fonts:0,scene:document.querySelector('.stage')?0:1},shown=0,t0=performance.now(),done=false;
+  var minTime=seen||rm?300:650,maxTime=1800;
+  function target(){var n=0,k;for(k in steps)n+=steps[k];return n/4}
+  document.addEventListener('DOMContentLoaded',function(){steps.dom=1;if(seen)finish()});
+  addEventListener('load',function(){steps.load=1});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){steps.fonts=1});else steps.fonts=1;
+  addEventListener('dio:scene',function(){steps.scene=1});
+  function finish(){
+    if(done)return;done=true;C.textContent='100';B.style.transform='scaleX(1)';
+    if(!location.hash)scrollTo(0,0);
+    L.classList.add('done');document.documentElement.classList.remove('loading');document.documentElement.classList.add('ready');
+    window.__dioReady=true;dispatchEvent(new Event('dio:ready'));
+    setTimeout(function(){L.style.display='none'},1300);
+  }
+  (function tick(){
+    if(done||seen)return;
+    var el=performance.now()-t0,goal=Math.min(target(),el/minTime,1);
+    if(el>maxTime)goal=1;
+    shown+=(goal-shown)*0.22;if(goal-shown<0.004)shown=goal;
+    var p=Math.round(shown*100);C.textContent=p;B.style.transform='scaleX('+shown+')';
+    if(shown>=1)setTimeout(finish,seen?0:80);else requestAnimationFrame(tick);
+  })();
+})();
+</script>
+<div class="wipe" aria-hidden="true"></div>
+<div class="stage" data-scene="blog" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Dynamic.IO home"><img src="/assets/img/logo-512.png" alt="Dynamic.IO" width="148" height="26"></a>
+    <nav class="nav" aria-label="Main"><a href="/services">Services</a><a href="/process">Process</a><a href="/studio">Studio</a><a href="/contact">Contact</a></nav>
+    <a class="btn btn-solid" href="/contact#call">Book a call</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="/">Home</a><a href="/services">Services</a><a href="/process">Process</a><a href="/studio">Studio</a><a href="/contact">Contact</a>
+  <a class="btn btn-solid" href="/contact#call">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="sheet-mail" href="mailto:info@dynamicio.net">info@dynamicio.net</a>
+</div>
+<main id="main">
+<article class="post" data-pose="x:3.7 y:.5 s:.8 o:.8" data-pose-m="x:0 y:2.6 s:.36 ex:.9 o:.16">
+  <div class="wrap"><div class="prose">
+    <p class="post-meta"><a href="/blog">Blog</a><span>February 12, 2026</span><span>7 min read</span></p>
+    <h1 data-split>Core Web Vitals in 2026: LCP, INP, and CLS Explained</h1>
+    <p class="lede">Core Web Vitals are three Google metrics that measure real-world user experience: Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). They are official ranking factors — and the easiest way to lose them is to ignore them.</p>
+    <h2 id="what">What are Core Web Vitals?</h2><p>Core Web Vitals are three Google metrics that capture loading, interactivity, and visual stability. As of March 2024, Interaction to Next Paint (INP) replaced First Input Delay (FID), so the modern trio is LCP, INP, and CLS.</p><h2 id="lcp">LCP — Largest Contentful Paint</h2><p>LCP measures how quickly the biggest above-the-fold element (usually the hero image or H1) becomes visible. Good: under 2.5 seconds. Poor: over 4 seconds.</p><h3 id="fix-lcp">How to fix poor LCP</h3><ul><li>Use next/image with priority on the hero image</li><li>Preconnect to your image CDN</li><li>Serve AVIF or WebP instead of JPEG/PNG</li><li>Stream HTML with React Server Components</li><li>Cache at the edge with Vercel or Cloudflare</li></ul><h2 id="inp">INP — Interaction to Next Paint</h2><p>INP measures the latency between a user interaction (click, tap, key press) and the next paint. Good: under 200ms. Poor: over 500ms. INP is the metric most often hurt by heavy third-party scripts.</p><h3 id="fix-inp">How to fix poor INP</h3><ul><li>Audit third-party scripts (analytics, chat, ads)</li><li>Use next/script with strategy=&quot;lazyOnload&quot;</li><li>Break long tasks with React 18 transitions</li><li>Move heavy work to web workers</li></ul><h2 id="cls">CLS — Cumulative Layout Shift</h2><p>CLS measures how much elements unexpectedly jump around the page. Good: under 0.1. Poor: over 0.25. The usual suspects are images without dimensions and dynamically injected ads or banners.</p><h3 id="fix-cls">How to fix poor CLS</h3><ul><li>Always set width and height on images</li><li>Reserve space for ads and embeds</li><li>Avoid inserting content above existing content</li><li>Use font-display: swap with a fallback metric</li></ul><div class="post-cta"><p>Need help hitting all three thresholds?</p><a class="btn btn-solid" href="/services#custom-software">See our performance services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+    <h2>Questions</h2><div class="faq"><details><summary>Are Core Web Vitals a Google ranking factor?</summary><p>Yes. Google confirmed Core Web Vitals as a ranking signal in the Page Experience update, and INP officially replaced FID in March 2024.</p></details><details><summary>What tools measure Core Web Vitals?</summary><p>Use PageSpeed Insights for lab + field data, Google Search Console for site-wide field data, and Vercel Analytics or a RUM tool for real-time monitoring.</p></details></div>
+    <h2>Keep reading</h2>
+    <ul class="names"><li><a href="/blog/seo-checklist-for-nextjs-websites-2026">The 2026 SEO Checklist for Next.js Websites<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+  </div></div>
+</article>
+<section class="scene room" data-pose="x:3.3 y:.2 s:1 ex:0 g:1" data-pose-m="x:0 y:1.35 s:.52 o:1 g:1">
+  <div class="wrap">
+    <div style="max-width:620px">
+      <h2 data-scramble>Have something ambitious to build?</h2>
+      <p class="lede mute" style="margin-top:28px" data-reveal>Tell us what you’re making. We’ll come back with how we’d architect it.</p>
+      <a class="mail" href="mailto:info@dynamicio.net" data-reveal>info@dynamicio.net <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="row" style="margin-top:36px" data-reveal><a class="btn btn-solid" href="/contact#call">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn btn-line" href="/contact#brief-section">Send a project brief</a></div>
+    </div></div>
+</section>
+</main>
+<footer class="foot dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="/assets/img/logo-512.png" alt="Dynamic.IO" width="160" height="28" loading="lazy" style="height:28px;width:auto">
+        <p class="mute" style="margin-top:20px;max-width:22em">A senior engineering studio building software, apps and digital products between New York and Miami.</p>
+      </div>
+      <div><h4>Studio</h4><ul><li><a href="/services">Services</a></li><li><a href="/process">Process</a></li><li><a href="/studio">About</a></li><li><a href="/blog">Blog</a></li></ul></div>
+      <div><h4>Talk to us</h4><ul><li><a href="mailto:info@dynamicio.net">info@dynamicio.net</a></li><li><a href="/contact#call">Book a call</a></li><li><a href="/contact#brief-section">Send a brief</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/dynamic.i0/" rel="noopener" target="_blank">Instagram @dynamic.i0</a></li></ul></div>
+    </div>
+    <svg class="foot-word" viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs">DYNAMIC.IO</text></svg>
+    <div class="foot-base"><span>© <span data-year>2026</span> Dynamic.IO LLC. All rights reserved. · <a href="/privacy" style="text-decoration:underline">Privacy policy</a></span></div>
+  </div>
+</footer>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/vendor/three.bundle.min.js" defer></script>
+<script src="/assets/js/models.js" defer></script>
+<script src="/assets/js/scene.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script src="/assets/js/stats.js" defer></script>
+</body>
+</html>
